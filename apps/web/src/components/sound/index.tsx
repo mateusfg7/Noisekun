@@ -131,8 +131,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         aria-pressed={isActive}
         className="text-foreground/70 data-[loaded='false']:animate-loading data-[active='true']:bg-foreground/10 data-[active='true']:text-foreground data-[active='true']:ring-foreground/25 data-[loaded='true']:md:hover:bg-foreground/5 data-[loaded='true']:md:hover:text-foreground focus-visible:ring-foreground flex aspect-square w-full cursor-wait items-center justify-center rounded-md ring-1 ring-transparent transition duration-300 outline-none focus-visible:ring-2 data-[loaded='true']:cursor-pointer"
         data-active={isActive}
-        // data-loaded={localSoundState.loaded}
-        data-loaded={true}
+        data-loaded={localSoundState.loaded}
         data-umami-event={sound.title}
         disabled={!localSoundState.loaded}
         onClick={() =>
