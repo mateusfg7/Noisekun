@@ -129,8 +129,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         data-active={
           localSoundState.active && localSoundState.loaded && userHasInteracted
         }
-        // data-loaded={localSoundState.loaded}
-        data-loaded={true}
+        data-loaded={localSoundState.loaded}
         data-umami-event={sound.title}
         disabled={!localSoundState.loaded}
         onClick={() =>
