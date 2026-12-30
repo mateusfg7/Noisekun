@@ -7,13 +7,11 @@ import { Share } from "./share";
 export function ActionButtons() {
   return (
     <div
-      className="xs:flex hidden w-full items-center justify-end gap-2 max-[500px]:justify-center sm:justify-between"
+      className="xs:justify-between flex w-full flex-wrap items-center justify-center gap-2"
       data-testid="action-buttons"
     >
-      <div className="hidden sm:block">
-        <Pomodoro />
-      </div>
-      <div className="flex items-center gap-2">
+      <Pomodoro />
+      <div className="flex min-w-0 items-center gap-2">
         <SaveCombo />
         <Share />
         <Clear />

@@ -53,7 +53,7 @@ export function SaveCombo() {
 
   return (
     <form
-      className="flex gap-1"
+      className="flex min-w-0 gap-1"
       onSubmit={(event) => {
         event.preventDefault();
         save();

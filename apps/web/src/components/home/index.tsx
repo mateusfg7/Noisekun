@@ -37,11 +37,11 @@ export function Home() {
   });
 
   return (
-    <div className="text-foreground mx-auto flex min-h-dvh w-fit flex-col justify-between gap-16 px-5 pt-2">
+    <div className="text-foreground xs:px-5 mx-auto flex min-h-dvh w-full max-w-md flex-col justify-between gap-6 px-3 pt-2 sm:w-fit sm:max-w-none sm:gap-16">
       <Header />
       <main className="flex flex-1 flex-col gap-3">
         <ActionButtons />
-        <div className="xs:grid-cols-3 mx-auto grid w-fit grid-cols-2 gap-6 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+        <div className="xs:grid-cols-3 mx-auto grid w-full grid-cols-2 justify-items-center gap-x-2 gap-y-6 sm:w-fit sm:grid-cols-4 sm:gap-x-6 md:grid-cols-5 lg:grid-cols-6">
           {sounds.map((sound) => (
             <SoundButton key={sound.id} sound={sound} />
           ))}
