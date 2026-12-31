@@ -5,6 +5,7 @@ import { useDeepCompareEffect, useMount } from "react-use";
 import type { Sound } from "~/data/sounds";
 import { useFadedPlayback } from "~/hooks/use-faded-playback";
 import { useQueryState } from "~/hooks/use-query-state";
+import { playIcon } from "~/lib/play-icon";
 import { useGlobalVolumeStore } from "~/stores/global-volume-store";
 import { PomodoroStatus, usePomodoroStore } from "~/stores/pomodoro-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
@@ -132,7 +133,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
       <button
         aria-label={sound.title}
         aria-pressed={isActive}
-        className="text-foreground/70 data-[loaded='false']:animate-loading data-[loaded='true']:animate-loaded active:bg-foreground/10 data-[active='true']:bg-foreground/10 data-[active='true']:text-foreground data-[active='true']:ring-foreground/25 data-[loaded='true']:md:hover:bg-foreground/5 data-[loaded='true']:md:hover:text-foreground focus-visible:ring-foreground transition-tile flex aspect-square w-full cursor-wait items-center justify-center rounded-md ring-1 ring-transparent outline-none focus-visible:ring-2 data-[loaded='true']:cursor-pointer motion-safe:enabled:active:scale-97"
+        className="text-foreground/70 data-[loaded='false']:animate-loading data-[loaded='true']:animate-loaded active:bg-foreground/10 data-[active='true']:bg-foreground/10 data-[active='true']:text-foreground data-[active='true']:ring-foreground/25 data-[loaded='true']:md:hover:bg-foreground/5 data-[loaded='true']:md:hover:text-foreground focus-visible:ring-foreground transition-tile flex aspect-square w-full cursor-wait items-center justify-center overflow-hidden rounded-md ring-1 ring-transparent outline-none focus-visible:ring-2 data-[loaded='true']:cursor-pointer motion-safe:enabled:active:scale-97"
         data-active={isActive}
         data-loaded={localSoundState.loaded}
         data-umami-event={sound.title}
@@ -143,9 +144,15 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
             active: !localSoundState.active,
           });
         }}
+        onPointerEnter={(event) => {
+          // A tap also fires this, but there is no hover to respond to.
+          if (event.pointerType !== "touch") {
+            void playIcon(event.currentTarget);
+          }
+        }}
         type="button"
       >
-        <Icon className="size-16 shrink-0" />
+        <Icon className="size-16 shrink-0 overflow-visible" />
       </button>
       <VolumeController
         handleSoundVolume={(volume) => {

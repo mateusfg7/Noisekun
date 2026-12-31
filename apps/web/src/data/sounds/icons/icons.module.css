@@ -1,0 +1,836 @@
+/*
+ * What each sound icon does when its tile is hovered. `playIcon` sets
+ * data-playing on the tile and clears it once everything has ended.
+ *
+ * Every animation plays once and has to end on the icon's resting shape.
+ * Lengths are in units of the icon's viewBox, about 100 across; the tile shows
+ * another 25 on each side before it clips. Shapes that only exist while playing
+ * have opacity={0} in the icon.
+ *
+ * Something that leaves and is replaced goes out with ease-in and comes back
+ * with ease-out: both have the same speed where they meet, out of sight. The 0%
+ * keyframe has to state the properties too, or its timing function is ignored.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Rain: drops leave the cloud, new ones follow. */
+  [data-playing] .rainDrop {
+    animation: rain-drop 800ms;
+  }
+  [data-playing] .rainDrop:nth-child(2) {
+    animation-delay: 260ms;
+  }
+  [data-playing] .rainDrop:nth-child(3) {
+    animation-delay: 130ms;
+  }
+
+  /* Storm: the bolt goes dark, strikes from the cloud down and flashes. */
+  [data-playing] .bolt {
+    animation: bolt 1000ms linear;
+  }
+
+  /* Drops: each one falls, and a new one swells where it hung. */
+  [data-playing] .drop {
+    transform-origin: 31.5px 12px;
+    animation: drop 1100ms;
+  }
+  [data-playing] .drop:nth-child(2) {
+    transform-origin: 71.5px 28px;
+    animation-delay: 160ms;
+  }
+  [data-playing] .drop:nth-child(3) {
+    transform-origin: 43.5px 60px;
+    animation-delay: 320ms;
+  }
+
+  /* Wind: a gust carries the lines off and draws them again. */
+  [data-playing] .gust,
+  [data-playing] .gustForward {
+    --gust-end: 2;
+    animation: gust 1100ms ease-in-out;
+  }
+  [data-playing] .gustForward {
+    --gust-end: -2;
+  }
+  [data-playing] .gust:nth-child(2),
+  [data-playing] .gustForward {
+    animation-delay: 120ms;
+  }
+  [data-playing] .gust:nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  /*
+   * Water: the line runs along its own curve, out on the left, and the next one
+   * follows it in. --flow-to is the dash offset at rest plus one dash and gap.
+   */
+  [data-playing] .surf {
+    --flow-to: 75.1;
+    animation: flow 2000ms ease-in-out;
+  }
+
+  /* Diving: the mask goes under, and bubbles leave the snorkel. */
+  [data-playing] .mask {
+    transform-origin: 50px 50px;
+    animation: mask 1900ms ease-in-out;
+  }
+  [data-playing] .bubble {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: bubble 850ms ease-out 450ms;
+  }
+  [data-playing] .bubble:nth-child(2) {
+    animation-delay: 650ms;
+  }
+  [data-playing] .bubble:nth-child(3) {
+    animation-delay: 850ms;
+  }
+
+  [data-playing] .stream {
+    --flow-to: 112.2;
+    animation: flow 1800ms ease-in-out;
+  }
+  [data-playing] .stream:nth-child(2) {
+    animation-delay: 200ms;
+  }
+
+  /* Waterfall: water drops into the foam and keeps coming. */
+  [data-playing] .streak {
+    animation: streak 900ms;
+  }
+  [data-playing] .streak:nth-child(3) {
+    animation-delay: 200ms;
+  }
+
+  /* Trees: two birds take off. The trees stay still. */
+  [data-playing] .bird {
+    animation: bird 1200ms ease-in 100ms;
+  }
+  [data-playing] .bird:nth-child(3) {
+    animation-name: bird-low;
+    animation-delay: 330ms;
+  }
+  [data-playing] .birdWings {
+    animation: bird-wings 130ms ease-in-out 12 alternate;
+  }
+
+  /* Leaf: it blows away tumbling, and another one floats into its place. */
+  [data-playing] .leafFlight {
+    animation: leaf-flight 1900ms;
+  }
+  [data-playing] .leafFlutter {
+    transform-origin: 52px 50px;
+    animation: leaf-flutter 1900ms;
+  }
+
+  /*
+   * Bonfire: the lines run up from the logs and off the tips, with new ones
+   * right behind, while the flames sway unevenly and embers go up.
+   */
+  [data-playing] .lick {
+    animation: lick 1700ms ease-in-out;
+  }
+  [data-playing] .lick:nth-child(2) {
+    animation-delay: 140ms;
+  }
+  [data-playing] .lick:nth-child(3) {
+    animation-delay: 260ms;
+  }
+  [data-playing] .lick:nth-child(4) {
+    animation-delay: 380ms;
+  }
+  [data-playing] .flame {
+    transform-origin: 50px 70px;
+    animation: flame 2000ms ease-in-out;
+  }
+  [data-playing] .flameCore {
+    transform-origin: 42px 66px;
+    animation: flame-core 2000ms ease-in-out;
+  }
+  [data-playing] .ember {
+    --ember-x: -9px;
+    animation: ember 1000ms ease-out 200ms;
+  }
+  [data-playing] .ember:nth-child(2) {
+    --ember-x: 9px;
+    animation-delay: 550ms;
+  }
+  [data-playing] .ember:nth-child(3) {
+    --ember-x: 5px;
+    animation-delay: 900ms;
+  }
+
+  /* Cave: water drips from the ceiling, twice. */
+  [data-playing] .drip {
+    transform-origin: 50px 50px;
+    animation: drip 850ms 2;
+  }
+  [data-playing] .ripple {
+    transform-origin: 50px 69px;
+    animation: ripple 850ms 2;
+  }
+
+  /* Night: the stars go out and light up again while the moon rocks. */
+  [data-playing] .moon {
+    transform-origin: 54px 50px;
+    animation: moon 1500ms ease-in-out;
+  }
+  [data-playing] .star {
+    transform-origin: 27.27px 28.77px;
+    animation: star 900ms ease-in-out;
+  }
+  [data-playing] .starSmall {
+    transform-origin: 40.73px 44.92px;
+    animation: star 900ms ease-in-out 350ms;
+  }
+
+  /* Coffee: steam curls up and fades, and more leaves the cup. */
+  [data-playing] .steam {
+    transform-origin: 43px 26px;
+    animation: steam 1300ms;
+  }
+  [data-playing] .steam:nth-child(3) {
+    animation-delay: 170ms;
+  }
+  [data-playing] .steam:nth-child(4) {
+    animation-delay: 340ms;
+  }
+
+  /* Train: it leaves down the track, and the next one pulls in and brakes. */
+  [data-playing] .train {
+    transform-origin: 51px 66px;
+    animation: train 1900ms;
+  }
+  [data-playing] .trainJoints {
+    animation: train-joints 1900ms ease-in-out;
+  }
+
+  /* Plane: it speeds ahead, falls back and eases into place again. */
+  [data-playing] .planeFlight {
+    animation: plane-flight 2000ms;
+  }
+  [data-playing] .planePitch {
+    transform-origin: 51px 54px;
+    animation: plane-pitch 2000ms ease-in-out;
+  }
+
+  /* Washing machine: the drum turns. */
+  [data-playing] .drum {
+    transform-origin: 51px 59.5px;
+    animation: drum 900ms ease-in-out;
+  }
+
+  /* Playground: a ball goes down the slide and rolls away. */
+  [data-playing] .ball {
+    animation: ball 1500ms linear;
+  }
+
+  /* Boat: it rides a swell passing underneath. */
+  [data-playing] .boat {
+    transform-origin: 51px 83px;
+    animation: boat 2000ms ease-in-out;
+  }
+  [data-playing] .swell {
+    animation: swell 2000ms linear;
+  }
+
+  /* Tent: rain hits it, and the canvas gives a little. */
+  [data-playing] .tentDrop {
+    animation: tent-drop 800ms;
+  }
+  [data-playing] .tentDrop:nth-child(3n) {
+    animation-delay: 130ms;
+  }
+  [data-playing] .tentDrop:nth-child(3n + 1) {
+    animation-delay: 260ms;
+  }
+  [data-playing] .tent {
+    transform-origin: 51px 83px;
+    animation: tent 900ms ease-in-out 200ms;
+  }
+
+  /* Noise: an equalizer. Brown noise is deep and slow, white noise is fast. */
+  [data-playing] .bar {
+    transform-origin: 51px 50px;
+    animation: bar-a var(--noise-pace) ease-in-out;
+  }
+  [data-playing] .bar:nth-child(even) {
+    animation-name: bar-b;
+  }
+  [data-playing] .bar:nth-child(3n) {
+    animation-name: bar-c;
+  }
+}
+
+.slow {
+  --noise-pace: 2000ms;
+}
+
+.medium {
+  --noise-pace: 1400ms;
+}
+
+.fast {
+  --noise-pace: 900ms;
+}
+
+@keyframes rain-drop {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translate(-5px, 11.7px);
+    opacity: 0;
+  }
+  50.01% {
+    transform: translate(5px, -11.7px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes bolt {
+  0% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  15% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  15.01%,
+  35% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+  35.01% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  47% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  57% {
+    opacity: 0.2;
+  }
+  65% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes drop {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  25% {
+    opacity: 1;
+  }
+  40% {
+    transform: translateY(36px);
+    opacity: 0;
+  }
+  40.01%,
+  45% {
+    transform: scale(0.3);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  80% {
+    transform: scale(1.08);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* The line needs pathLength={1}. */
+@keyframes gust {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: var(--gust-end);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: var(--flow-to);
+  }
+}
+
+@keyframes mask {
+  30% {
+    transform: translateY(11px) rotate(-5deg);
+  }
+  60% {
+    transform: translateY(9px) rotate(-3deg);
+  }
+  85% {
+    transform: translateY(-4px) rotate(1deg);
+  }
+}
+
+@keyframes bubble {
+  from {
+    transform: translateY(6px) scale(0.4);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-34px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes streak {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  50.01% {
+    transform: translateY(-14px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes bird {
+  from {
+    transform: translate(48px, 26px) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(140px, -22px) scale(1.6);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-low {
+  from {
+    transform: translate(72px, 46px) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(140px, 8px) scale(1.3);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-wings {
+  to {
+    transform: scaleY(-0.8);
+  }
+}
+
+@keyframes leaf-flight {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  40% {
+    transform: translateX(115px);
+  }
+  40.01% {
+    transform: translateX(-120px);
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+}
+
+@keyframes leaf-flutter {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  15% {
+    transform: translateY(5px) rotate(14deg);
+    animation-timing-function: ease-in;
+  }
+  40% {
+    transform: translateY(-45px) rotate(150deg);
+  }
+  40.01% {
+    transform: translateY(-48px) rotate(-130deg);
+    animation-timing-function: ease-in-out;
+  }
+  65% {
+    transform: translateY(9px) rotate(24deg);
+    animation-timing-function: ease-in-out;
+  }
+  83% {
+    transform: translateY(-4px) rotate(-9deg);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+/* Two rounds of a full line and its gap. Needs pathLength={1}. */
+@keyframes lick {
+  from {
+    stroke-dasharray: 1 0.28;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1 0.28;
+    stroke-dashoffset: -2.56;
+  }
+}
+
+@keyframes flame {
+  14% {
+    transform: scale(1.03, 0.9) skewX(3deg);
+  }
+  32% {
+    transform: scale(0.96, 1.08) skewX(-5deg);
+  }
+  50% {
+    transform: scale(1.02, 0.94) skewX(2deg);
+  }
+  70% {
+    transform: scale(0.98, 1.05) skewX(-3deg);
+  }
+  86% {
+    transform: scale(1.01, 0.97) skewX(1deg);
+  }
+}
+
+@keyframes flame-core {
+  20% {
+    transform: scale(0.95, 1.1) skewX(-5deg);
+  }
+  42% {
+    transform: scale(1.04, 0.84) skewX(5deg);
+  }
+  62% {
+    transform: scale(0.97, 1.08) skewX(-3deg);
+  }
+  82% {
+    transform: scale(1.02, 0.93) skewX(2deg);
+  }
+}
+
+@keyframes ember {
+  from {
+    transform: translate(0, 8px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--ember-x), -30px);
+    opacity: 0;
+  }
+}
+
+@keyframes drip {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  35% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  62% {
+    transform: translateY(17px);
+    opacity: 1;
+  }
+  62.01%,
+  to {
+    transform: translateY(17px);
+    opacity: 0;
+  }
+}
+
+@keyframes ripple {
+  from,
+  62% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  62.01% {
+    transform: scale(0.2);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes moon {
+  35% {
+    transform: rotate(-16deg);
+  }
+  72% {
+    transform: rotate(6deg);
+  }
+}
+
+/* The stars look the same every quarter turn. */
+@keyframes star {
+  45% {
+    transform: rotate(30deg) scale(0.2);
+    opacity: 0;
+  }
+  80% {
+    transform: rotate(90deg) scale(1.2);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes steam {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  45% {
+    transform: translate(3px, -15px) skewX(-10deg);
+    opacity: 0;
+  }
+  45.01% {
+    transform: translate(-1px, 9px) scaleY(0.5);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes train {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  38% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(0.2);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes train-joints {
+  50%,
+  64%,
+  80% {
+    transform: none;
+  }
+  57% {
+    transform: translateY(-3px);
+  }
+  72% {
+    transform: translateY(-2px);
+  }
+  90% {
+    transform: translateY(-1px);
+  }
+}
+
+/* Its nose points left. */
+@keyframes plane-flight {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+  }
+  28% {
+    transform: translate(-24px, -5px);
+    animation-timing-function: ease-in-out;
+  }
+  72% {
+    transform: translate(16px, 4px);
+    animation-timing-function: ease-in-out;
+  }
+}
+
+@keyframes plane-pitch {
+  15% {
+    transform: rotate(7deg);
+  }
+  45% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes drum {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ball {
+  from {
+    transform: translate(26px, 4px) scale(0.4);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  12% {
+    transform: translate(29px, 12px);
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  36% {
+    transform: translate(51px, 12px);
+  }
+  44% {
+    transform: translate(65px, 22px);
+  }
+  58% {
+    transform: translate(82px, 58px);
+  }
+  64% {
+    transform: translate(96px, 62px);
+  }
+  71% {
+    transform: translate(104px, 77px);
+    animation-timing-function: ease-out;
+  }
+  to {
+    transform: translate(136px, 77px);
+    opacity: 1;
+  }
+}
+
+@keyframes boat {
+  20% {
+    transform: translateY(3px) rotate(-8deg);
+  }
+  45% {
+    transform: translateY(-5px) rotate(7deg);
+  }
+  70% {
+    transform: translateY(2px) rotate(-4deg);
+  }
+  87% {
+    transform: translateY(-1px) rotate(1.5deg);
+  }
+}
+
+/* In from the right edge of the tile, out at the left. */
+@keyframes swell {
+  from {
+    stroke-dashoffset: -189;
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 96;
+    opacity: 1;
+  }
+}
+
+@keyframes tent-drop {
+  0% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  50% {
+    transform: translate(-6px, 8.4px);
+    opacity: 0;
+  }
+  50.01% {
+    transform: translate(6px, -8.4px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes tent {
+  25% {
+    transform: scaleY(0.95);
+  }
+  50% {
+    transform: scaleY(1.02);
+  }
+  72% {
+    transform: scaleY(0.98);
+  }
+}
+
+@keyframes bar-a {
+  18% {
+    transform: scaleY(0.45);
+  }
+  38% {
+    transform: scaleY(1.15);
+  }
+  58% {
+    transform: scaleY(0.6);
+  }
+  80% {
+    transform: scaleY(1.08);
+  }
+}
+
+@keyframes bar-b {
+  22% {
+    transform: scaleY(1.35);
+  }
+  45% {
+    transform: scaleY(0.5);
+  }
+  70% {
+    transform: scaleY(1.2);
+  }
+  86% {
+    transform: scaleY(0.85);
+  }
+}
+
+@keyframes bar-c {
+  15% {
+    transform: scaleY(0.7);
+  }
+  34% {
+    transform: scaleY(0.35);
+  }
+  60% {
+    transform: scaleY(1.1);
+  }
+  82% {
+    transform: scaleY(0.7);
+  }
+}
