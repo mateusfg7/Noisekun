@@ -261,6 +261,27 @@
   }
 }
 
+/*
+ * Picking a theme crossfades the page. It only changes opacity, so it also
+ * runs with reduced motion. Browsers ignore clicks on the page until the fade
+ * ends, so keep it short.
+ */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease;
+}
+
+/* A phone drawer can be sliding shut during the fade. Captured on its own, its
+   old and new colors move together instead of leaving a ghost behind. */
+[data-slot="drawer-popup"] {
+  view-transition-name: drawer;
+}
+
+::view-transition-group(drawer) {
+  animation: none;
+}
+
 /* Theme menu previews: still frames instead of the full-size GIFs. */
 @utility bg-preview-room {
   background-image: url("/bg/blue-room-thumb.png");

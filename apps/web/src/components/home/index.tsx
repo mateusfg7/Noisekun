@@ -12,11 +12,13 @@ import { SoundButton } from "~/components/sound";
 import { sounds } from "~/data/sounds";
 import { useQueryState } from "~/hooks/use-query-state";
 import { useRandomMode } from "~/hooks/use-random-mode";
+import { applyTheme, crossfadeToTheme } from "~/lib/apply-theme";
 import { useThemeStore } from "~/stores/theme-store";
 import { useUserInteractionStore } from "~/stores/user-interaction-store";
 
 export function Home() {
   const currTheme = useThemeStore((state) => state.theme);
+  const isThemePicked = useThemeStore((state) => state.isPicked);
 
   const setUserHasInteracted = useUserInteractionStore(
     (state) => state.setUserHasInteracted
@@ -29,8 +31,12 @@ export function Home() {
   // Themes live on <html> so portalled popups (dialogs, menus, toasts)
   // pick up the same tokens as the page.
   useEffect(() => {
-    document.documentElement.dataset.theme = currTheme;
-  }, [currTheme]);
+    if (isThemePicked) {
+      crossfadeToTheme(currTheme);
+    } else {
+      applyTheme(currTheme);
+    }
+  }, [currTheme, isThemePicked]);
 
   // Only the initial URL matters: a shared link with sounds needs a click
   // before autoplay is allowed, anything else counts as interacted.
