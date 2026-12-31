@@ -79,9 +79,9 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         if (id === sound.id) {
           initialState = {
             active: true,
-            id,
             loaded: false,
             volume: Number(volume),
+            id,
           };
         }
       }

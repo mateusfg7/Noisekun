@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     "noisekun",
   ],
   manifest: "/manifest.json",
+  // oxlint-disable-next-line react-doctor/no-unguarded-throwing-parse-call -- built from HOSTNAME, not user input; a bad value should fail the build
   metadataBase: new URL(APP_URL),
   openGraph: {
     description: APP_DESCRIPTION,
