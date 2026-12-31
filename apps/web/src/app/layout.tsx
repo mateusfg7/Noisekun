@@ -12,9 +12,10 @@ const APP_NAME = "Noisekun";
 const APP_DESCRIPTION =
   "Listen combinations of ambient sounds for relaxing or getting more productive on your task!";
 
-const APP_URL = process.env.HOSTNAME
-  ? `https://${process.env.HOSTNAME}`
-  : "http://localhost:3000";
+const { HOSTNAME = "" } = process.env;
+
+const APP_URL =
+  HOSTNAME === "" ? "http://localhost:3000" : `https://${HOSTNAME}`;
 
 export const metadata: Metadata = {
   appleWebApp: {

@@ -37,7 +37,9 @@ export function SaveCombo() {
     setShowInput(false);
     setShowSuccess(true);
 
-    setTimeout(() => setShowSuccess(false), SUCCESS_FEEDBACK_MS);
+    setTimeout(() => {
+      setShowSuccess(false);
+    }, SUCCESS_FEEDBACK_MS);
   }
 
   return (
@@ -56,7 +58,9 @@ export function SaveCombo() {
             className="h-6 w-32"
             data-testid="combo-name-input"
             disabled={disabled}
-            onChange={(event) => setComboName(event.target.value)}
+            onChange={(event) => {
+              setComboName(event.target.value);
+            }}
             placeholder="combo name..."
             value={comboName}
           />

@@ -54,7 +54,9 @@ export function useFadedPlayback(
         audio.play().catch(() => null);
         fader.fadeTo(target, FADE_IN_MS);
       } else {
-        fader.fadeTo(0, FADE_OUT_MS, () => audio.pause());
+        fader.fadeTo(0, FADE_OUT_MS, () => {
+          audio.pause();
+        });
       }
 
       return;

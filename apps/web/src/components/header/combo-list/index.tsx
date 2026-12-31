@@ -126,7 +126,9 @@ export function ComboList() {
             <DropdownMenuItem
               data-umami-event="Select combo"
               key={combo.id}
-              onClick={() => updateCombo(combo.id)}
+              onClick={() => {
+                updateCombo(combo.id);
+              }}
             >
               <span className="truncate font-semibold">{combo.name}</span>
             </DropdownMenuItem>
@@ -146,7 +148,9 @@ export function ComboList() {
                   data-testid={`${combo.id}_delete_button`}
                   data-umami-event="Delete combo"
                   key={combo.id}
-                  onClick={() => deleteCombo(combo.id)}
+                  onClick={() => {
+                    deleteCombo(combo.id);
+                  }}
                   variant="destructive"
                 >
                   <Trash2Icon />

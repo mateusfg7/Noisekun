@@ -18,12 +18,14 @@ export function GlobalVolumeController() {
     <div className="group/volume flex items-center gap-2">
       <div className="group transition-reveal relative hidden h-max w-28 origin-right items-center opacity-0 motion-safe:scale-97 md:group-focus-within/volume:flex md:group-focus-within/volume:scale-100 md:group-focus-within/volume:opacity-100 md:group-hover/volume:flex md:group-hover/volume:scale-100 md:group-hover/volume:opacity-100 md:group-focus-within/volume:starting:opacity-0 md:group-hover/volume:starting:opacity-0 md:group-focus-within/volume:motion-safe:starting:scale-97 md:group-hover/volume:motion-safe:starting:scale-97">
         <VolumeControllerSlider
-          handleVolume={(value) => setGlobalVolume(value / MAX_VALUE)}
+          handleVolume={(value) => {
+            setGlobalVolume(value / MAX_VALUE);
+          }}
           label="Global volume"
           maxValue={MAX_VALUE}
           minValue={0}
           rangeValue={Math.round(globalVolume * MAX_VALUE)}
-          title={`Global volume in ${Number(globalVolume * 100).toFixed(1)}%`}
+          title={`Global volume in ${(globalVolume * 100).toFixed(1)}%`}
         />
       </div>
       <Button

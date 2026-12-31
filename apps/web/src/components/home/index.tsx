@@ -32,7 +32,7 @@ export function Home() {
   // pick up the same tokens as the page.
   useEffect(() => {
     if (isThemePicked) {
-      crossfadeToTheme(currTheme);
+      void crossfadeToTheme(currTheme);
     } else {
       applyTheme(currTheme);
     }

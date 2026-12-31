@@ -41,13 +41,17 @@ function Setting({ id, label, unit, option, scale = 1 }: SettingProps) {
       />
       <FieldLabel className="flex-1" htmlFor={id}>
         {label}
-        {unit ? <span className="text-muted-foreground">{unit}</span> : null}
+        {unit === undefined ? null : (
+          <span className="text-muted-foreground">{unit}</span>
+        )}
       </FieldLabel>
       <Input
         className="h-11 w-20 text-center sm:h-8"
         id={id}
         min={0}
-        onChange={(event) => option.set(Number(event.target.value) * scale)}
+        onChange={(event) => {
+          option.set(Number(event.target.value) * scale);
+        }}
         type="number"
         value={option.value / scale}
       />

@@ -45,7 +45,7 @@ export const VolumeController: React.FC<IVolumeController> = ({
         maxValue={1000}
         minValue={20}
         rangeValue={rangeValue}
-        title={`${soundName} volume in ${Number(rangeValue / 10).toFixed(1)}%`}
+        title={`${soundName} volume in ${(rangeValue / 10).toFixed(1)}%`}
       />
     </div>
   );

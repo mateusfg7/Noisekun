@@ -25,8 +25,11 @@ export type ThemeStoreProps = States & Actions;
 
 export const useThemeStore = create<ThemeStoreProps>((set) => ({
   isPicked: false,
-  restoreTheme: (savedTheme) =>
-    set(() => ({ isPicked: false, theme: savedTheme })),
-  setTheme: (newTheme) => set(() => ({ isPicked: true, theme: newTheme })),
+  restoreTheme: (savedTheme) => {
+    set(() => ({ isPicked: false, theme: savedTheme }));
+  },
+  setTheme: (newTheme) => {
+    set(() => ({ isPicked: true, theme: newTheme }));
+  },
   theme: "transition-theme",
 }));

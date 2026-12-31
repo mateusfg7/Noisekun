@@ -19,12 +19,18 @@ type GlobalRandomModeStoreProps = States & Actions;
 export const useGlobalRandomModeStore = create<GlobalRandomModeStoreProps>(
   (set) => ({
     randomMode: false,
-    setRandomMode: (randomMode) => set(() => ({ randomMode })),
-    setUpdateInterval: (updateIntervalInMs) =>
-      set(() => ({ updateIntervalInMs })),
-    setUpdateSteps: (updateSteps) => set(() => ({ updateSteps })),
-    setUpdateTransitionTime: (updateTransitionTimeInMs) =>
-      set(() => ({ updateTransitionTimeInMs })),
+    setRandomMode: (randomMode) => {
+      set(() => ({ randomMode }));
+    },
+    setUpdateInterval: (updateIntervalInMs) => {
+      set(() => ({ updateIntervalInMs }));
+    },
+    setUpdateSteps: (updateSteps) => {
+      set(() => ({ updateSteps }));
+    },
+    setUpdateTransitionTime: (updateTransitionTimeInMs) => {
+      set(() => ({ updateTransitionTimeInMs }));
+    },
 
     updateIntervalInMs: 10 * 1000, // 10 seconds
 
