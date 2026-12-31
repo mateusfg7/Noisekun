@@ -222,8 +222,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@serwist/turbopack':
-        specifier: 9.5.15
-        version: 9.5.15(@swc/helpers@0.5.24)(esbuild@0.28.2)(next@16.5.3(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+        specifier: 9.6.0
+        version: 9.6.0(@swc/helpers@0.5.24)(esbuild@0.28.2)(next@16.5.3(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
       lucide-react:
         specifier: 1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -240,8 +240,8 @@ importers:
         specifier: 17.6.1
         version: 17.6.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       serwist:
-        specifier: 9.5.15
-        version: 9.5.15(browserslist@4.29.3)(typescript@7.1.2)
+        specifier: 9.6.0
+        version: 9.6.0(browserslist@4.29.3)(typescript@7.1.2)
       sonner:
         specifier: 2.0.8
         version: 2.0.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1489,8 +1489,8 @@ packages:
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
 
-  '@serwist/build@9.5.15':
-    resolution: {integrity: sha512-NnRRuYDKA5nwyM63g9TvwQqC+adPirQgzEviSmiXoVgs6fpRk4BfekUAuqGj5WLOvHhnYSJ8TnQyqByiEgKljQ==}
+  '@serwist/build@9.6.0':
+    resolution: {integrity: sha512-I+PTTYsR5JVH8VczXnPmIoRi24MXpg2ApKps4GCFg48vhcQ2n2TAvpQpiMrksf5f9AgvBzIjp8y5aYlkFEk27A==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       typescript: '>=5.0.0'
@@ -1498,8 +1498,8 @@ packages:
       typescript:
         optional: true
 
-  '@serwist/turbopack@9.5.15':
-    resolution: {integrity: sha512-B4Es147O2Mnfy/QGCCiV0ELQY5UusE/6q7D+HbWr2+O+NE7dM7Lyi6Qp3k8x1xf0bt1lcfObqagCtiWBneiybg==}
+  '@serwist/turbopack@9.6.0':
+    resolution: {integrity: sha512-sGsaPlgMc3nYmaXxSWUJmQ+nmBpUwgOhzre1xtRi49fYosEcgDZBkXl16TTTelbK9SNM3LuquE2NSzRyeOaqVA==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       esbuild: '>=0.25.0 <1.0.0'
@@ -1515,16 +1515,16 @@ packages:
       typescript:
         optional: true
 
-  '@serwist/utils@9.5.15':
-    resolution: {integrity: sha512-JhSSoiAfADr1Sn+zc9pdWjPL9WBqNe/3A99nkLj3yJRioqhR/p5WQovc1gJiDpptzAEJzB4qfFOObT0tsGf8Yw==}
+  '@serwist/utils@9.6.0':
+    resolution: {integrity: sha512-e4HdJE4tEeaaBh2ODOLIvqvb1aep2CZxJloah4puLAgx7l4jMwJutdr6zk3RmWbP12mJKjPMsGC28nWxHUtRAw==}
     peerDependencies:
       browserslist: '>=4'
     peerDependenciesMeta:
       browserslist:
         optional: true
 
-  '@serwist/window@9.5.15':
-    resolution: {integrity: sha512-OIfXK68StLcAP0eYxEQg5YtjhITdsijMsVmxuDyQL6+uIgXyY6eUAt2lvrKQcOIGbiX2Kma/nTYncWoLh0WjuA==}
+  '@serwist/window@9.6.0':
+    resolution: {integrity: sha512-7PKU0fCHZaug+O7a3TiKokH39VqVJRMpEduHIwZKNGXHbls3udh23D0l/yXpbhFVIsz/e8L7sZ7DIwZfeD95Hg==}
     peerDependencies:
       typescript: '>=5.0.0'
     peerDependenciesMeta:
@@ -3785,8 +3785,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  serwist@9.5.15:
-    resolution: {integrity: sha512-k//vx8zoecklv5d3KIIq1afVJOn91uhyj/k/9loEsAETHw/v3o3W7WdTnBrMGgJHZjC6OHPpOSgENprkROiFQw==}
+  serwist@9.6.0:
+    resolution: {integrity: sha512-uCKap2fCpZ+y30dcO1b3Z9BpStPjFaehWgH32msBy0rOvjBuGzDbb9mydH/oasd+B9LcFuEaGGcdhlDhZPIoYA==}
     peerDependencies:
       typescript: '>=5.0.0'
     peerDependenciesMeta:
@@ -5134,9 +5134,9 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@serwist/build@9.5.15(browserslist@4.29.3)(typescript@7.1.2)':
+  '@serwist/build@9.6.0(browserslist@4.29.3)(typescript@7.1.2)':
     dependencies:
-      '@serwist/utils': 9.5.15(browserslist@4.29.3)
+      '@serwist/utils': 9.6.0(browserslist@4.29.3)
       common-tags: 1.8.2
       glob: 14.0.9
       pretty-bytes: 6.1.1
@@ -5148,18 +5148,18 @@ snapshots:
     transitivePeerDependencies:
       - browserslist
 
-  '@serwist/turbopack@9.5.15(@swc/helpers@0.5.24)(esbuild@0.28.2)(next@16.5.3(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
+  '@serwist/turbopack@9.6.0(@swc/helpers@0.5.24)(esbuild@0.28.2)(next@16.5.3(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
     dependencies:
-      '@serwist/build': 9.5.15(browserslist@4.29.3)(typescript@7.1.2)
-      '@serwist/utils': 9.5.15(browserslist@4.29.3)
-      '@serwist/window': 9.5.15(browserslist@4.29.3)(typescript@7.1.2)
+      '@serwist/build': 9.6.0(browserslist@4.29.3)(typescript@7.1.2)
+      '@serwist/utils': 9.6.0(browserslist@4.29.3)
+      '@serwist/window': 9.6.0(browserslist@4.29.3)(typescript@7.1.2)
       '@swc/core': 1.16.13(@swc/helpers@0.5.24)
       browserslist: 4.29.3
       kolorist: 1.8.0
       next: 16.5.3(@babel/core@7.29.13(supports-color@7.2.0))(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       semver: 7.8.5
-      serwist: 9.5.15(browserslist@4.29.3)(typescript@7.1.2)
+      serwist: 9.6.0(browserslist@4.29.3)(typescript@7.1.2)
       zod: 4.6.7
     optionalDependencies:
       esbuild: 0.28.2
@@ -5167,14 +5167,14 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  '@serwist/utils@9.5.15(browserslist@4.29.3)':
+  '@serwist/utils@9.6.0(browserslist@4.29.3)':
     optionalDependencies:
       browserslist: 4.29.3
 
-  '@serwist/window@9.5.15(browserslist@4.29.3)(typescript@7.1.2)':
+  '@serwist/window@9.6.0(browserslist@4.29.3)(typescript@7.1.2)':
     dependencies:
       '@types/trusted-types': 2.0.7
-      serwist: 9.5.15(browserslist@4.29.3)(typescript@7.1.2)
+      serwist: 9.6.0(browserslist@4.29.3)(typescript@7.1.2)
     optionalDependencies:
       typescript: 7.1.2
     transitivePeerDependencies:
@@ -7524,9 +7524,9 @@ snapshots:
 
   semver@7.8.6: {}
 
-  serwist@9.5.15(browserslist@4.29.3)(typescript@7.1.2):
+  serwist@9.6.0(browserslist@4.29.3)(typescript@7.1.2):
     dependencies:
-      '@serwist/utils': 9.5.15(browserslist@4.29.3)
+      '@serwist/utils': 9.6.0(browserslist@4.29.3)
       idb: 8.0.3
     optionalDependencies:
       typescript: 7.1.2

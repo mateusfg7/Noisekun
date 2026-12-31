@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@noisekun/ui": "workspace:*",
-    "@serwist/turbopack": "9.5.15",
+    "@serwist/turbopack": "9.6.0",
     "lucide-react": "1.96.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-use": "17.6.1",
-    "serwist": "9.5.15",
+    "serwist": "9.6.0",
     "sonner": "2.0.8",
     "zustand": "5.1.1"
   },
