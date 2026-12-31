@@ -51,7 +51,7 @@ export function Home() {
       <Header />
       <main className="flex flex-1 flex-col gap-3">
         <ActionButtons />
-        <div className="xs:grid-cols-3 mx-auto grid w-full grid-cols-2 justify-items-center gap-x-2 gap-y-6 sm:w-fit sm:grid-cols-4 sm:gap-x-6 md:grid-cols-5 lg:grid-cols-6">
+        <div className="xs:grid-cols-3 mx-auto grid w-full grid-cols-2 justify-items-center gap-x-2 gap-y-3 sm:w-fit sm:grid-cols-4 sm:gap-x-6 md:grid-cols-5 lg:grid-cols-6">
           {sounds.map((sound) => (
             <SoundButton key={sound.id} sound={sound} />
           ))}

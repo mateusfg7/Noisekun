@@ -117,7 +117,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
 
   return (
     // oxlint-disable-next-line github/a11y-no-title-attribute -- the tooltip names the icon on hover; the button has its own aria-label
-    <div className="flex w-24 flex-col items-center gap-1" title={sound.title}>
+    <div className="flex w-24 flex-col items-center" title={sound.title}>
       <audio
         loop
         onCanPlay={() => {
