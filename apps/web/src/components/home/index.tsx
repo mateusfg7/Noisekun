@@ -10,6 +10,7 @@ import { InteractionModal } from "~/components/interaction-modal";
 import { SoundButton } from "~/components/sound";
 import { sounds } from "~/data/sounds";
 import { useQueryState } from "~/hooks/use-query-state";
+import { useRandomMode } from "~/hooks/use-random-mode";
 import { useThemeStore } from "~/stores/theme-store";
 import { useUserInteractionStore } from "~/stores/user-interaction-store";
 
@@ -19,6 +20,8 @@ export function Home() {
   const setUserHasInteracted = useUserInteractionStore(
     (state) => state.setUserHasInteracted
   );
+
+  useRandomMode();
 
   const [querySounds] = useQueryState("sounds");
 

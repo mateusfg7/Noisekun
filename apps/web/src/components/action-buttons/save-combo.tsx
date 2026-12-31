@@ -3,27 +3,21 @@ import { Input } from "@noisekun/ui/components/input";
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 
-import { useComboStore } from "~/stores/combo-store";
-import { useSoundsStateStore } from "~/stores/sounds-state-store";
-import { useThemeStore } from "~/stores/theme-store";
-import { randomString } from "~/utils/random-string";
+import { useComboActions } from "~/hooks/use-combo-actions";
 
 const SUCCESS_FEEDBACK_MS = 2000;
 
 export function SaveCombo() {
-  const sounds = useSoundsStateStore((state) => state.sounds);
-  const theme = useThemeStore((state) => state.theme);
-  const saveCombo = useComboStore((state) => state.saveCombo);
+  const { hasActiveSounds, save } = useComboActions();
 
   const [comboName, setComboName] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
   const [showInput, setShowInput] = useState(false);
 
-  const activeSounds = sounds.filter((sound) => sound.active);
-  const disabled = showSuccess || activeSounds.length === 0;
+  const disabled = showSuccess || !hasActiveSounds;
 
-  function save() {
-    if (activeSounds.length === 0) {
+  function handleSubmit() {
+    if (!hasActiveSounds) {
       return;
     }
 
@@ -37,12 +31,7 @@ export function SaveCombo() {
       return;
     }
 
-    saveCombo({
-      id: randomString(6),
-      name: comboName,
-      sounds: activeSounds,
-      theme,
-    });
+    save(comboName);
 
     setComboName("");
     setShowInput(false);
@@ -53,10 +42,10 @@ export function SaveCombo() {
 
   return (
     <form
-      className="flex min-w-0 gap-1"
+      className="flex gap-1"
       onSubmit={(event) => {
         event.preventDefault();
-        save();
+        handleSubmit();
       }}
     >
       {showInput ? (

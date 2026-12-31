@@ -1,16 +1,9 @@
 import { Button } from "@noisekun/ui/components/button";
 
-import { useSoundsStateStore } from "~/stores/sounds-state-store";
+import { useComboActions } from "~/hooks/use-combo-actions";
 
 export function Clear() {
-  const bulkSoundUpdate = useSoundsStateStore((state) => state.bulkUpdate);
-  const soundStates = useSoundsStateStore((state) => state.sounds);
-
-  const hasActiveSounds = soundStates.some((sound) => sound.active);
-
-  function clear() {
-    bulkSoundUpdate(soundStates.map((sound) => ({ ...sound, active: false })));
-  }
+  const { clear, hasActiveSounds } = useComboActions();
 
   return (
     <Button
