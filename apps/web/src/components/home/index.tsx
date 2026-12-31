@@ -7,6 +7,7 @@ import { ActionButtons } from "~/components/action-buttons";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
 import { InteractionModal } from "~/components/interaction-modal";
+import { MobileBar } from "~/components/mobile-bar";
 import { SoundButton } from "~/components/sound";
 import { sounds } from "~/data/sounds";
 import { useQueryState } from "~/hooks/use-query-state";
@@ -40,7 +41,7 @@ export function Home() {
   });
 
   return (
-    <div className="text-foreground xs:px-5 mx-auto flex min-h-dvh w-full max-w-md flex-col justify-between gap-6 px-3 pt-2 sm:w-fit sm:max-w-none sm:gap-16">
+    <div className="text-foreground xs:px-5 pt-safe-top pb-bar-clearance mx-auto flex min-h-dvh w-full max-w-md flex-col justify-between gap-4 px-3 sm:w-fit sm:max-w-none sm:gap-16 sm:pb-0">
       <Header />
       <main className="flex flex-1 flex-col gap-3">
         <ActionButtons />
@@ -51,6 +52,7 @@ export function Home() {
         </div>
       </main>
       <Footer />
+      <MobileBar />
       <InteractionModal />
     </div>
   );

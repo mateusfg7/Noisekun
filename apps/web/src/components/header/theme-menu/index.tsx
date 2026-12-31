@@ -52,13 +52,14 @@ export function ThemeMenu() {
         render={
           <Button
             data-umami-event="Open theme menu"
+            className="size-11 sm:size-8"
             size="icon-pill"
             title="Toggle theme menu"
             variant="ghost"
           />
         }
       >
-        <PaintbrushIcon />
+        <PaintbrushIcon className="size-5 sm:size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"

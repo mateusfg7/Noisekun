@@ -69,7 +69,7 @@ export function ConfigModal({
               data-testid="pomodoro-timer-button"
               data-umami-event="Open pomodoro config"
               disabled={isLoading}
-              size="pill"
+              size="timer"
               title="Pomodoro timer"
               variant="secondary"
             />

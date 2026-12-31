@@ -97,7 +97,13 @@ export default function RootLayout({
       <body className="antialiased">
         <SerwistProvider swUrl="/serwist/sw.js">
           {children}
-          <Toaster position="bottom-right" />
+          <Toaster
+            // Clears the phone bottom bar.
+            mobileOffset={{
+              bottom: "var(--spacing-bar-clearance)",
+            }}
+            position="bottom-right"
+          />
         </SerwistProvider>
       </body>
     </html>
