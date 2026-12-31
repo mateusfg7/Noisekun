@@ -19,7 +19,7 @@
     "react-use": "17.6.1",
     "serwist": "9.5.15",
     "sonner": "2.0.8",
-    "zustand": "5.1.0"
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",
