@@ -14,18 +14,22 @@ type Fade = {
   to: number;
 };
 
+type FadeTarget = {
+  volume: number;
+};
+
 /**
- * Ramps an audio element's volume over time. Only one fade runs at a time:
- * starting a new fade, or setting the volume directly, cancels the running one.
+ * Ramps the volume of a sound over time. Only one fade runs at a time: starting
+ * a new fade, or setting the volume directly, cancels the running one.
  *
  * It steps with an interval because animation frames stop in hidden tabs, where
  * sounds still have to fade, e.g. when the pomodoro ends.
  */
 export class AudioFader {
-  private readonly audio: HTMLAudioElement;
+  private readonly audio: FadeTarget;
   private fade: Fade | null = null;
 
-  constructor(audio: HTMLAudioElement) {
+  constructor(audio: FadeTarget) {
     this.audio = audio;
   }
 

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 
 import { AudioFader } from "~/lib/audio-fader";
+import { SeamlessLoop } from "~/lib/seamless-loop";
 
 const FADE_IN_MS = 1000;
 const FADE_OUT_MS = 300;
@@ -19,13 +20,16 @@ type Playback = {
 /**
  * Drives an audio element from the sound's state: it fades in when the sound
  * starts, fades out and pauses when it stops, and fades on mute changes.
- * Volume changes from the sliders apply right away.
+ * Volume changes from the sliders apply right away. It loops without a gap.
  */
 export function useFadedPlayback(
   audioRef: RefObject<HTMLAudioElement | null>,
   { shouldPlay, volume, muted }: Playback
 ) {
-  const faderRef = useRef<AudioFader | null>(null);
+  const playerRef = useRef<{ fader: AudioFader; loop: SeamlessLoop } | null>(
+    null
+  );
+
   const previousRef = useRef({ muted, shouldPlay });
 
   const target = muted ? 0 : volume;
@@ -37,8 +41,12 @@ export function useFadedPlayback(
       return;
     }
 
-    faderRef.current ??= new AudioFader(audio);
-    const fader = faderRef.current;
+    if (!playerRef.current) {
+      const newLoop = new SeamlessLoop(audio);
+      playerRef.current = { fader: new AudioFader(newLoop), loop: newLoop };
+    }
+
+    const { fader, loop } = playerRef.current;
 
     const previous = previousRef.current;
     previousRef.current = { muted, shouldPlay };
@@ -46,16 +54,16 @@ export function useFadedPlayback(
     if (shouldPlay !== previous.shouldPlay) {
       if (shouldPlay) {
         // A sound toggled back on mid fade-out ramps up from where it is.
-        if (audio.paused) {
+        if (loop.paused) {
           fader.setVolume(0);
         }
 
         // Autoplay can still be refused; the sound then stays silent.
-        audio.play().catch(() => null);
+        loop.play().catch(() => null);
         fader.fadeTo(target, FADE_IN_MS);
       } else {
         fader.fadeTo(0, FADE_OUT_MS, () => {
-          audio.pause();
+          loop.pause();
         });
       }
 
@@ -75,5 +83,12 @@ export function useFadedPlayback(
     }
   }, [audioRef, muted, shouldPlay, target]);
 
-  useEffect(() => () => faderRef.current?.cancel(), []);
+  useEffect(
+    () => () => {
+      playerRef.current?.fader.cancel();
+      playerRef.current?.loop.dispose();
+      playerRef.current = null;
+    },
+    []
+  );
 }
