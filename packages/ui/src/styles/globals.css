@@ -314,6 +314,14 @@
     box-shadow 300ms ease;
 }
 
+/* For controls that are not displayed until hovered. */
+@utility transition-reveal {
+  transition:
+    opacity 150ms var(--ease-out),
+    scale 150ms var(--ease-out),
+    display 150ms allow-discrete;
+}
+
 /* Theme menu previews: still frames instead of the full-size GIFs. */
 @utility bg-preview-room {
   background-image: url("/bg/blue-room-thumb.png");
