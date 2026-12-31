@@ -14,7 +14,7 @@ const buttonVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          "active:bg-muted hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
@@ -32,6 +32,11 @@ const buttonVariants = cva(
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
         pill: "h-6 gap-1 rounded-full px-2.5 text-xs tracking-wider disabled:opacity-75 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
+        bar: "aria-pressed:bg-foreground/20 h-13 min-w-0 flex-1 flex-col gap-1 rounded-[1.25rem] text-[0.6875rem] leading-none tracking-wide [&_svg:not([class*='size-'])]:size-5",
+        // A 44px touch target on phones, the size of a pill from `sm` up.
+        timer:
+          "h-11 rounded-full px-5 text-lg tracking-wider sm:h-6 sm:px-2.5 sm:text-xs",
+        touch: "h-11 gap-1.5 px-4",
         "icon-pill": "size-8 rounded-full",
         "icon-pill-xs":
           "size-6 rounded-full [&_svg:not([class*='size-'])]:size-3",
