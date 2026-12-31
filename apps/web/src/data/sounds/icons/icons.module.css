@@ -127,26 +127,41 @@
     animation: leaf-flutter 1900ms;
   }
 
-  /* Bonfire: uneven flames, and embers going up. */
+  /*
+   * Bonfire: the lines run up from the logs and off the tips, with new ones
+   * right behind, while the flames sway unevenly and embers go up.
+   */
+  [data-playing] .lick {
+    animation: lick 1700ms ease-in-out;
+  }
+  [data-playing] .lick:nth-child(2) {
+    animation-delay: 140ms;
+  }
+  [data-playing] .lick:nth-child(3) {
+    animation-delay: 260ms;
+  }
+  [data-playing] .lick:nth-child(4) {
+    animation-delay: 380ms;
+  }
   [data-playing] .flame {
     transform-origin: 50px 70px;
-    animation: flame 1300ms ease-in-out;
+    animation: flame 2000ms ease-in-out;
   }
   [data-playing] .flameCore {
     transform-origin: 42px 66px;
-    animation: flame-core 1300ms ease-in-out;
+    animation: flame-core 2000ms ease-in-out;
   }
   [data-playing] .ember {
     --ember-x: -9px;
-    animation: ember 900ms ease-out;
+    animation: ember 1000ms ease-out 200ms;
   }
   [data-playing] .ember:nth-child(2) {
     --ember-x: 9px;
-    animation-delay: 250ms;
+    animation-delay: 550ms;
   }
   [data-playing] .ember:nth-child(3) {
     --ember-x: 5px;
-    animation-delay: 450ms;
+    animation-delay: 900ms;
   }
 
   /* Cave: water drips from the ceiling, twice. */
@@ -492,6 +507,18 @@
   83% {
     transform: translateY(-4px) rotate(-9deg);
     animation-timing-function: ease-in-out;
+  }
+}
+
+/* Two rounds of a full line and its gap. Needs pathLength={1}. */
+@keyframes lick {
+  from {
+    stroke-dasharray: 1 0.28;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1 0.28;
+    stroke-dashoffset: -2.56;
   }
 }
 
