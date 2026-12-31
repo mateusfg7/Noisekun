@@ -70,7 +70,6 @@ export function ComboDrawer({
         disabled={isEmpty}
         render={
           <Button
-            className="size-11"
             data-umami-event="Open combo list"
             size="icon-pill"
             title="Toggle combo list"
@@ -78,7 +77,7 @@ export function ComboDrawer({
           />
         }
       >
-        <ListMusicIcon className="size-5" />
+        <ListMusicIcon />
       </ModalTrigger>
       <ModalContent>
         <ModalHeader>

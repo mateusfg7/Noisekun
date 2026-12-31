@@ -122,7 +122,7 @@ export function Pomodoro() {
   }, [isTicking, remainingTime, setPomodoroStatus, startAlarm]);
 
   return (
-    <div className="flex items-center gap-2 leading-none sm:gap-1">
+    <div className="flex items-center gap-2 leading-none">
       <audio loop preload="auto" ref={alarmRef}>
         <source src="/sounds/alarm.ogg" type="audio/ogg" />
         <track kind="captions" />
@@ -133,11 +133,10 @@ export function Pomodoro() {
         disabled={isLoadingStorage}
         onClick={resetTimer}
         title="Reset Pomodoro timer"
-        className="size-11 sm:size-6"
-        size="icon-pill-xs"
+        size="icon-pill"
         variant="secondary"
       >
-        <RotateCwIcon className="size-4.5 sm:size-3" />
+        <RotateCwIcon />
       </Button>
 
       <ConfigModal
@@ -156,15 +155,10 @@ export function Pomodoro() {
         disabled={isLoadingStorage}
         onClick={handleToggle}
         title="Toggle Pomodoro timer"
-        className="size-11 sm:size-6"
-        size="icon-pill-xs"
+        size="icon-pill"
         variant="secondary"
       >
-        {isTicking ? (
-          <PauseIcon className="size-4.5 sm:size-3" />
-        ) : (
-          <PlayIcon className="size-4.5 sm:size-3" />
-        )}
+        {isTicking ? <PauseIcon /> : <PlayIcon />}
       </Button>
     </div>
   );

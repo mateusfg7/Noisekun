@@ -14,8 +14,11 @@ export function ActionButtons() {
       {/* On phones these live in the bottom bar. */}
       <div className="hidden items-center gap-2 sm:flex">
         <SaveCombo />
-        <Share />
-        <Clear />
+        {/* The row has no space for these next to the combo name input. */}
+        <div className="flex items-center gap-2 max-md:peer-has-[input]:hidden">
+          <Share />
+          <Clear />
+        </div>
       </div>
     </div>
   );

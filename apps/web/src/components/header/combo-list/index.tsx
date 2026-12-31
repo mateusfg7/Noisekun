@@ -106,14 +106,13 @@ export function ComboList() {
         render={
           <Button
             data-umami-event="Open combo list"
-            className="size-11 sm:size-8"
             size="icon-pill"
             title="Toggle combo list"
             variant="ghost"
           />
         }
       >
-        <ListMusicIcon className="size-5 sm:size-4" />
+        <ListMusicIcon />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"
