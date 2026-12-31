@@ -1,20 +1,19 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useState } from "react";
 
 export function useQueryState(key: string, defaultValue = "") {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const pathname = usePathname();
 
   const [value, setValue] = useState(
     () => searchParams.get(key) ?? defaultValue
   );
 
-  // Write to the URL from the setter rather than from an effect: an effect
-  // would need `searchParams` as a dependency, and `router.replace` hands back
-  // a new `searchParams`, so it would re-run in a loop.
+  // Write to the URL from the setter rather than from an effect, and through the
+  // History API rather than the router: `router.replace` scrolls to the top and
+  // can drop updates made close together. Next.js keeps `useSearchParams` in
+  // sync with it.
   const setQueryValue = useCallback(
     (newValue: string) => {
       if (newValue === value) {
@@ -23,7 +22,7 @@ export function useQueryState(key: string, defaultValue = "") {
 
       setValue(newValue);
 
-      const newParams = new URLSearchParams(searchParams.toString());
+      const newParams = new URLSearchParams(window.location.search);
 
       if (newValue) {
         newParams.set(key, newValue);
@@ -31,9 +30,9 @@ export function useQueryState(key: string, defaultValue = "") {
         newParams.delete(key);
       }
 
-      router.replace(`${pathname}?${newParams.toString()}`);
+      window.history.replaceState(null, "", `?${newParams.toString()}`);
     },
-    [key, value, pathname, router, searchParams]
+    [key, value]
   );
 
   return [value, setQueryValue] as const;
