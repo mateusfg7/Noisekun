@@ -25,6 +25,7 @@ export function ThemeMenu() {
   const isPhone = useIsPhone();
 
   const setTheme = useThemeStore((set) => set.setTheme);
+  const restoreTheme = useThemeStore((set) => set.restoreTheme);
   const currentTheme = useThemeStore((set) => set.theme);
   const [queryTheme, setQueryTheme] = useQueryState("theme");
 
@@ -41,9 +42,9 @@ export function ThemeMenu() {
     const themeOnStorage = localStorage.getItem("theme");
 
     if (isTheme(queryTheme)) {
-      setTheme(queryTheme);
+      restoreTheme(queryTheme);
     } else if (isTheme(themeOnStorage)) {
-      setTheme(themeOnStorage);
+      restoreTheme(themeOnStorage);
       setQueryTheme(themeOnStorage);
     } else {
       localStorage.setItem("theme", currentTheme);
