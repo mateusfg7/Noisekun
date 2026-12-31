@@ -8,6 +8,7 @@ export const BoatIcon = (props: SVGProps<SVGSVGElement>) => (
     {...props}
   >
     <path
+      className="playing:animate-icon-sway origin-[51px_83px] [--icon-turn:6deg]"
       fill="currentColor"
       stroke="currentColor"
       strokeWidth={0.1}

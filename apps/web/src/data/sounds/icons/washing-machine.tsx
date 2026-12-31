@@ -21,6 +21,7 @@ export const WashingMachineIcon = (props: SVGProps<SVGSVGElement>) => (
       d="M51 77c9.665 0 17.5-7.835 17.5-17.5S60.665 42 51 42s-17.5 7.835-17.5 17.5S41.335 77 51 77"
     />
     <path
+      className="playing:animate-icon-spin origin-[51px_59.5px]"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
