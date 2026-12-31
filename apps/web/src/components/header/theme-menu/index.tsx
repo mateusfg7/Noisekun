@@ -6,6 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@noisekun/ui/components/dropdown-menu";
+import { useIsPhone } from "@noisekun/ui/hooks/use-is-phone";
 import { cn } from "@noisekun/ui/lib/utils";
 import { PaintbrushIcon } from "lucide-react";
 import { useMount } from "react-use";
@@ -14,12 +15,15 @@ import { useQueryState } from "~/hooks/use-query-state";
 import { useThemeStore } from "~/stores/theme-store";
 import type { Theme } from "~/stores/theme-store";
 
+import { ThemeDrawer } from "./theme-drawer";
 import { themeList } from "./theme-list";
 
 const isTheme = (value: string | null): value is Theme =>
   themeList.some((theme) => theme.id === value);
 
 export function ThemeMenu() {
+  const isPhone = useIsPhone();
+
   const setTheme = useThemeStore((set) => set.setTheme);
   const currentTheme = useThemeStore((set) => set.theme);
   const [queryTheme, setQueryTheme] = useQueryState("theme");
@@ -45,6 +49,10 @@ export function ThemeMenu() {
       localStorage.setItem("theme", currentTheme);
     }
   });
+
+  if (isPhone) {
+    return <ThemeDrawer currentTheme={currentTheme} onSelect={handleTheme} />;
+  }
 
   return (
     <DropdownMenu>
