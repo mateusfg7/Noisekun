@@ -7,20 +7,37 @@ import {
   ModalTitle,
   ModalTrigger,
 } from "@noisekun/ui/components/modal";
-import { ListMusicIcon, Trash2Icon } from "lucide-react";
+import { cn } from "@noisekun/ui/lib/utils";
+import { ListMusicIcon, PauseIcon, PlayIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
+import { sounds } from "~/data/sounds";
 import type { Combo } from "~/stores/combo-store";
 
 type Props = {
   combos: Combo[];
   isEmpty: boolean;
   onDelete: (id: string) => void;
-  onSelect: (id: string) => void;
+  onToggle: (id: string) => void;
+  playingId: string | null;
 };
 
-/** The phone version of the combo list, with a delete button on each row. */
-export function ComboDrawer({ combos, isEmpty, onDelete, onSelect }: Props) {
+const soundTitles = new Map(sounds.map((sound) => [sound.id, sound.title]));
+
+const getSoundNames = (combo: Combo) =>
+  combo.sounds.map((sound) => soundTitles.get(sound.id) ?? sound.id).join(", ");
+
+/**
+ * The phone version of the combo list. It stays open while combos are played
+ * and stopped, so the rows show what each tap did.
+ */
+export function ComboDrawer({
+  combos,
+  isEmpty,
+  onDelete,
+  onToggle,
+  playingId,
+}: Props) {
   const [isOpen, setIsOpen] = useState(false);
 
   // Deleting can't be undone and the button is easy to hit by accident, so it
@@ -71,21 +88,50 @@ export function ComboDrawer({ combos, isEmpty, onDelete, onSelect }: Props) {
           <ul className="flex flex-col gap-1">
             {combos.map((combo) => {
               const isConfirming = confirmingId === combo.id;
+              const isPlaying = playingId === combo.id;
 
               return (
-                <li className="flex items-center gap-1" key={combo.id}>
+                <li
+                  className={cn(
+                    "flex items-center gap-1 rounded-lg transition-colors",
+                    isPlaying && "bg-foreground/10"
+                  )}
+                  key={combo.id}
+                >
                   <Button
-                    className="h-11 min-w-0 flex-1 justify-start"
+                    aria-pressed={isPlaying}
+                    className="h-14 min-w-0 flex-1 justify-start"
                     data-umami-event="Select combo"
                     onClick={() => {
-                      onSelect(combo.id);
-                      handleOpenChange(false);
+                      onToggle(combo.id);
+                      setConfirmingId(null);
                     }}
                     size="lg"
                     variant="ghost"
                   >
-                    <span className="truncate text-base font-semibold">
-                      {combo.name}
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span
+                        className={cn(
+                          "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors",
+                          isPlaying
+                            ? "bg-primary text-primary-foreground"
+                            : "bg-secondary text-secondary-foreground"
+                        )}
+                      >
+                        {isPlaying ? (
+                          <PauseIcon className="size-4 fill-current" />
+                        ) : (
+                          <PlayIcon className="size-4 translate-x-px fill-current" />
+                        )}
+                      </span>
+                      <span className="flex min-w-0 flex-col items-start gap-0.5">
+                        <span className="max-w-full truncate text-base leading-tight font-semibold">
+                          {combo.name}
+                        </span>
+                        <span className="text-muted-foreground max-w-full truncate text-xs leading-tight">
+                          {getSoundNames(combo)}
+                        </span>
+                      </span>
                     </span>
                   </Button>
                   <Button

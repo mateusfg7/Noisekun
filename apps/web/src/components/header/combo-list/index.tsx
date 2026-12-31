@@ -13,6 +13,7 @@ import {
 } from "@noisekun/ui/components/dropdown-menu";
 import { useIsPhone } from "@noisekun/ui/hooks/use-is-phone";
 import { ListMusicIcon, Trash2Icon } from "lucide-react";
+import { useState } from "react";
 
 import { useIsClient } from "~/hooks/use-is-client";
 import { useComboStore } from "~/stores/combo-store";
@@ -35,6 +36,26 @@ export function ComboList() {
   const isClient = useIsClient();
   const isEmpty = !isClient || combos.length === 0;
 
+  // A combo is playing when exactly its sounds are on. Volumes don't count, as
+  // they can be adjusted while it plays. Combos can share the same sounds, so
+  // the last one picked wins.
+  const [lastPickedId, setLastPickedId] = useState<string | null>(null);
+
+  const activeSoundIds = new Set(
+    sounds.flatMap((sound) => (sound.active ? [sound.id] : []))
+  );
+
+  const matchingIds = combos.flatMap((combo) =>
+    activeSoundIds.size > 0 &&
+    combo.sounds.length === activeSoundIds.size &&
+    combo.sounds.every((sound) => activeSoundIds.has(sound.id))
+      ? [combo.id]
+      : []
+  );
+
+  const playingId =
+    matchingIds.find((id) => id === lastPickedId) ?? matchingIds[0] ?? null;
+
   function updateCombo(id: string) {
     const combo = combos.find((item) => item.id === id);
 
@@ -54,13 +75,25 @@ export function ComboList() {
     setTheme(combo.theme);
   }
 
+  function toggleCombo(id: string) {
+    if (id === playingId) {
+      bulkUpdateSounds(sounds.map((sound) => ({ ...sound, active: false })));
+
+      return;
+    }
+
+    setLastPickedId(id);
+    updateCombo(id);
+  }
+
   if (isPhone) {
     return (
       <ComboDrawer
         combos={combos}
         isEmpty={isEmpty}
         onDelete={deleteCombo}
-        onSelect={updateCombo}
+        onToggle={toggleCombo}
+        playingId={playingId}
       />
     );
   }
