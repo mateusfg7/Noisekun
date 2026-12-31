@@ -95,9 +95,14 @@
   --color-theme-waterfall: rgb(217 249 157);
   --color-theme-camping: rgb(254 215 170);
 
+  /* A stronger curve than the default, so motion answers right away. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   --animate-background-change: background-change 300s infinite;
   --animate-background-change-sm: background-change 20s infinite;
   --animate-loading: loading 1.5s infinite;
+  --animate-loaded: loaded 300ms var(--ease-out) backwards;
+  --animate-ringing: ringing 1.5s infinite;
 
   @keyframes background-change {
     0%,
@@ -162,6 +167,24 @@
     0%,
     100% {
       opacity: 0.3;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  /* Picks up where the loading pulse can end. A transition can't: it ignores
+     the value an animation leaves behind. */
+  @keyframes loaded {
+    from {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes ringing {
+    0%,
+    100% {
+      opacity: 1;
     }
     50% {
       opacity: 0.5;
@@ -259,6 +282,44 @@
       linear-gradient(var(--theme-overlay), var(--theme-overlay)),
       var(--theme-image) center / cover no-repeat;
   }
+}
+
+/*
+ * Picking a theme crossfades the page. It only changes opacity, so it also
+ * runs with reduced motion. Browsers ignore clicks on the page until the fade
+ * ends, so keep it short.
+ */
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease;
+}
+
+/* A phone drawer can be sliding shut during the fade. Captured on its own, its
+   old and new colors move together instead of leaving a ghost behind. */
+[data-slot="drawer-popup"] {
+  view-transition-name: drawer;
+}
+
+::view-transition-group(drawer) {
+  animation: none;
+}
+
+/* Sound tiles answer a press faster than they change color. */
+@utility transition-tile {
+  transition:
+    scale 160ms var(--ease-out),
+    color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* For controls that are not displayed until hovered. */
+@utility transition-reveal {
+  transition:
+    opacity 150ms var(--ease-out),
+    scale 150ms var(--ease-out),
+    display 150ms allow-discrete;
 }
 
 /* Theme menu previews: still frames instead of the full-size GIFs. */

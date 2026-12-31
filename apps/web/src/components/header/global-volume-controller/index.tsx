@@ -16,7 +16,7 @@ export function GlobalVolumeController() {
 
   return (
     <div className="group/volume flex items-center gap-2">
-      <div className="group relative hidden h-max w-28 items-center md:group-focus-within/volume:flex md:group-hover/volume:flex">
+      <div className="group transition-reveal relative hidden h-max w-28 origin-right items-center opacity-0 motion-safe:scale-97 md:group-focus-within/volume:flex md:group-focus-within/volume:scale-100 md:group-focus-within/volume:opacity-100 md:group-hover/volume:flex md:group-hover/volume:scale-100 md:group-hover/volume:opacity-100 md:group-focus-within/volume:starting:opacity-0 md:group-hover/volume:starting:opacity-0 md:group-focus-within/volume:motion-safe:starting:scale-97 md:group-hover/volume:motion-safe:starting:scale-97">
         <VolumeControllerSlider
           handleVolume={(value) => setGlobalVolume(value / MAX_VALUE)}
           label="Global volume"

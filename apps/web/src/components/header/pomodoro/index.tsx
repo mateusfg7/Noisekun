@@ -42,8 +42,7 @@ export function Pomodoro() {
   );
 
   const [isTicking, setIsTicking] = useState(false);
-  // Only read in event handlers, so a ref avoids needless re-renders.
-  const alarmIsRingingRef = useRef(false);
+  const [isRinging, setIsRinging] = useState(false);
 
   const defaultTimeInSec =
     customTimeInSec ?? toTotalSeconds(storedMinutes || DEFAULT_MINUTES);
@@ -54,12 +53,12 @@ export function Pomodoro() {
 
   const startAlarm = useCallback(() => {
     alarmRef.current?.play();
-    alarmIsRingingRef.current = true;
+    setIsRinging(true);
   }, []);
 
   const stopAlarm = () => {
     alarmRef.current?.pause();
-    alarmIsRingingRef.current = false;
+    setIsRinging(false);
   };
 
   function setMinutes(minutes: number) {
@@ -70,13 +69,17 @@ export function Pomodoro() {
     localStorage.setItem(STORAGE_KEY, String(nextTotalSeconds / 60));
 
     setPomodoroStatus(PomodoroStatus.idle);
+
+    if (isRinging) {
+      stopAlarm();
+    }
   }
 
   const resetTimer = () => {
     setRemainingOverride(null);
     setPomodoroStatus(PomodoroStatus.idle);
 
-    if (alarmIsRingingRef.current) {
+    if (isRinging) {
       stopAlarm();
     }
   };
@@ -91,7 +94,7 @@ export function Pomodoro() {
       isTicking ? PomodoroStatus.stopped : PomodoroStatus.ticking
     );
 
-    if (alarmIsRingingRef.current) {
+    if (isRinging) {
       stopAlarm();
     }
   };
@@ -140,6 +143,7 @@ export function Pomodoro() {
           isLoadingStorage ? "-" : getRemainderSeconds(remainingTime)
         }
         isLoading={isLoadingStorage}
+        isRinging={isRinging}
         minutes={getMinutes(defaultTimeInSec)}
         setMinutes={setMinutes}
       />

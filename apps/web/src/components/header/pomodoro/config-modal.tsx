@@ -22,12 +22,15 @@ export type ConfigModalProps = {
   displaySeconds: string;
   minutes: string;
   isLoading: boolean;
+  /** Pulses the time while the alarm rings. */
+  isRinging: boolean;
   setMinutes: (minutes: number) => void;
 };
 
 export function ConfigModal({
   minutes,
   isLoading,
+  isRinging,
   setMinutes,
   displayMinutes,
   displaySeconds,
@@ -76,7 +79,10 @@ export function ConfigModal({
             />
           }
         >
-          <span className="tabular-nums">
+          <span
+            className="data-[ringing=true]:animate-ringing tabular-nums"
+            data-ringing={isRinging}
+          >
             <span className="font-bold">{displayMinutes}</span>
             <span>:</span>
             <span className="font-bold">{displaySeconds}</span>
