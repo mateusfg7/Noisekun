@@ -36,7 +36,6 @@ const buttonVariants = cva(
         // A 44px touch target on phones, the size of a pill from `sm` up.
         timer:
           "h-11 rounded-full px-5 text-lg tracking-wider sm:h-6 sm:px-2.5 sm:text-xs",
-        touch: "h-11 gap-1.5 px-4",
         "icon-pill": "size-8 rounded-full",
         "icon-pill-xs":
           "size-6 rounded-full [&_svg:not([class*='size-'])]:size-3",

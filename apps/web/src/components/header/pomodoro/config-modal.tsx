@@ -1,14 +1,15 @@
 import { Button } from "@noisekun/ui/components/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@noisekun/ui/components/dialog";
 import { Field, FieldLabel } from "@noisekun/ui/components/field";
 import { Input } from "@noisekun/ui/components/input";
+import {
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
+  ModalTrigger,
+} from "@noisekun/ui/components/modal";
 import { useState } from "react";
 
 import { padZero } from "~/utils/pad-zero";
@@ -57,12 +58,12 @@ export function ConfigModal({
   }
 
   return (
-    <Dialog onOpenChange={handleOpenChange} open={isOpen}>
+    <Modal onOpenChange={handleOpenChange} open={isOpen}>
       <div
         className="flex items-center justify-center"
         data-testid="pomodoro-timer"
       >
-        <DialogTrigger
+        <ModalTrigger
           render={
             <Button
               aria-label={`Pomodoro timer ${displayMinutes}:${displaySeconds}, open configuration`}
@@ -80,27 +81,29 @@ export function ConfigModal({
             <span>:</span>
             <span className="font-bold">{displaySeconds}</span>
           </span>
-        </DialogTrigger>
+        </ModalTrigger>
       </div>
 
-      <DialogContent data-testid="config-modal" showCloseButton={false}>
-        <DialogHeader>
-          <DialogTitle>Pomodoro configuration</DialogTitle>
-        </DialogHeader>
-        <Field orientation="horizontal">
-          <FieldLabel className="flex-1" htmlFor="minutes">
-            Minutes
-          </FieldLabel>
-          <Input
-            className="w-20 text-center"
-            data-testid="minutes-input"
-            id="minutes"
-            inputMode="numeric"
-            onChange={(event) => updateTime(event.target.value)}
-            value={padZero(localMinutes)}
-          />
-        </Field>
-        <DialogFooter>
+      <ModalContent>
+        <ModalHeader>
+          <ModalTitle>Pomodoro configuration</ModalTitle>
+        </ModalHeader>
+        <ModalBody>
+          <Field orientation="horizontal">
+            <FieldLabel className="flex-1" htmlFor="minutes">
+              Minutes
+            </FieldLabel>
+            <Input
+              className="h-11 w-20 text-center sm:h-8"
+              data-testid="minutes-input"
+              id="minutes"
+              inputMode="numeric"
+              onChange={(event) => updateTime(event.target.value)}
+              value={padZero(localMinutes)}
+            />
+          </Field>
+        </ModalBody>
+        <ModalFooter>
           <Button
             data-umami-event="Reset pomodoro config"
             onClick={() => setLocalMinutes(DEFAULT_MINUTES)}
@@ -111,8 +114,8 @@ export function ConfigModal({
           <Button data-umami-event="Save pomodoro config" onClick={handleSave}>
             Save
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
   );
 }

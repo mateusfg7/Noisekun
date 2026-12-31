@@ -1,12 +1,13 @@
 import { Button } from "@noisekun/ui/components/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@noisekun/ui/components/dialog";
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  ModalTitle,
+  ModalTrigger,
+} from "@noisekun/ui/components/modal";
 import { SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -146,11 +147,11 @@ export function ConfigMenu() {
   }
 
   return (
-    <Dialog
+    <Modal
       onOpenChange={(open) => (open ? setIsOpen(true) : handleCancel())}
       open={isOpen}
     >
-      <DialogTrigger
+      <ModalTrigger
         render={
           <Button
             data-umami-event="Open config menu"
@@ -162,29 +163,31 @@ export function ConfigMenu() {
         }
       >
         <SettingsIcon className="size-5 sm:size-4" />
-      </DialogTrigger>
-      <DialogContent showCloseButton={false}>
-        <DialogHeader>
-          <DialogTitle>Settings</DialogTitle>
-        </DialogHeader>
-        <RandomVolumeSettings
-          updateInterval={{
-            set: setUpdateInterval,
-            value: updateInterval,
-            wasChanged: randomModeUpdateInterval.wasChanged(),
-          }}
-          updateSteps={{
-            set: setUpdateSteps,
-            value: updateSteps,
-            wasChanged: randomModeUpdateSteps.wasChanged(),
-          }}
-          updateTransitionTime={{
-            set: setTransitionTime,
-            value: transitionTime,
-            wasChanged: randomModeTransitionTime.wasChanged(),
-          }}
-        />
-        <DialogFooter>
+      </ModalTrigger>
+      <ModalContent>
+        <ModalHeader>
+          <ModalTitle>Settings</ModalTitle>
+        </ModalHeader>
+        <ModalBody>
+          <RandomVolumeSettings
+            updateInterval={{
+              set: setUpdateInterval,
+              value: updateInterval,
+              wasChanged: randomModeUpdateInterval.wasChanged(),
+            }}
+            updateSteps={{
+              set: setUpdateSteps,
+              value: updateSteps,
+              wasChanged: randomModeUpdateSteps.wasChanged(),
+            }}
+            updateTransitionTime={{
+              set: setTransitionTime,
+              value: transitionTime,
+              wasChanged: randomModeTransitionTime.wasChanged(),
+            }}
+          />
+        </ModalBody>
+        <ModalFooter>
           <Button
             data-umami-event="Reset config"
             onClick={handleCancel}
@@ -195,8 +198,8 @@ export function ConfigMenu() {
           <Button data-umami-event="Save config" onClick={handleSave}>
             Save
           </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
+        </ModalFooter>
+      </ModalContent>
+    </Modal>
   );
 }

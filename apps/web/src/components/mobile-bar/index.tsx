@@ -6,7 +6,7 @@ import { useComboActions } from "~/hooks/use-combo-actions";
 import { useGlobalVolumeStore } from "~/stores/global-volume-store";
 import { useGlobalRandomModeStore } from "~/stores/random-mode-store";
 
-import { SaveComboDialog } from "./save-combo-dialog";
+import { SaveComboModal } from "./save-combo-modal";
 
 /**
  * Phone-only bar that keeps the sound actions within reach of the thumb. From
@@ -52,7 +52,7 @@ export function MobileBar() {
           <ZapIcon />
           random
         </Button>
-        <SaveComboDialog />
+        <SaveComboModal />
         <Button
           data-umami-event="Share Button"
           disabled={!hasActiveSounds}

@@ -44,7 +44,7 @@ function Setting({ id, label, unit, option, scale = 1 }: SettingProps) {
         {unit ? <span className="text-muted-foreground">{unit}</span> : null}
       </FieldLabel>
       <Input
-        className="w-20 text-center"
+        className="h-11 w-20 text-center sm:h-8"
         id={id}
         min={0}
         onChange={(event) => option.set(Number(event.target.value) * scale)}
