@@ -11,14 +11,20 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@noisekun/ui/components/dropdown-menu";
+import { useIsPhone } from "@noisekun/ui/hooks/use-is-phone";
 import { ListMusicIcon, Trash2Icon } from "lucide-react";
+import { useState } from "react";
 
 import { useIsClient } from "~/hooks/use-is-client";
 import { useComboStore } from "~/stores/combo-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useThemeStore } from "~/stores/theme-store";
 
+import { ComboDrawer } from "./combo-drawer";
+
 export function ComboList() {
+  const isPhone = useIsPhone();
+
   const setTheme = useThemeStore((set) => set.setTheme);
   const sounds = useSoundsStateStore((state) => state.sounds);
   const bulkUpdateSounds = useSoundsStateStore((state) => state.bulkUpdate);
@@ -29,6 +35,26 @@ export function ComboList() {
   // list as empty; keep it that way until hydration finishes.
   const isClient = useIsClient();
   const isEmpty = !isClient || combos.length === 0;
+
+  // A combo is playing when exactly its sounds are on. Volumes don't count, as
+  // they can be adjusted while it plays. Combos can share the same sounds, so
+  // the last one picked wins.
+  const [lastPickedId, setLastPickedId] = useState<string | null>(null);
+
+  const activeSoundIds = new Set(
+    sounds.flatMap((sound) => (sound.active ? [sound.id] : []))
+  );
+
+  const matchingIds = combos.flatMap((combo) =>
+    activeSoundIds.size > 0 &&
+    combo.sounds.length === activeSoundIds.size &&
+    combo.sounds.every((sound) => activeSoundIds.has(sound.id))
+      ? [combo.id]
+      : []
+  );
+
+  const playingId =
+    matchingIds.find((id) => id === lastPickedId) ?? matchingIds[0] ?? null;
 
   function updateCombo(id: string) {
     const combo = combos.find((item) => item.id === id);
@@ -49,6 +75,29 @@ export function ComboList() {
     setTheme(combo.theme);
   }
 
+  function toggleCombo(id: string) {
+    if (id === playingId) {
+      bulkUpdateSounds(sounds.map((sound) => ({ ...sound, active: false })));
+
+      return;
+    }
+
+    setLastPickedId(id);
+    updateCombo(id);
+  }
+
+  if (isPhone) {
+    return (
+      <ComboDrawer
+        combos={combos}
+        isEmpty={isEmpty}
+        onDelete={deleteCombo}
+        onToggle={toggleCombo}
+        playingId={playingId}
+      />
+    );
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -57,13 +106,14 @@ export function ComboList() {
         render={
           <Button
             data-umami-event="Open combo list"
+            className="size-11 sm:size-8"
             size="icon-pill"
             title="Toggle combo list"
             variant="ghost"
           />
         }
       >
-        <ListMusicIcon />
+        <ListMusicIcon className="size-5 sm:size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="end"

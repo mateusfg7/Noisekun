@@ -57,6 +57,12 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Buttons have their own pressed state, so drop the browser's tap flash and
+     the double-tap-to-zoom delay. */
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
 }
 
 /*
@@ -72,6 +78,12 @@
 @theme {
   --breakpoint-xs: 350px;
   --breakpoint-2xs: 500px;
+
+  /* Screen-edge gaps that also clear the notch and the home indicator. */
+  --spacing-safe-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  --spacing-safe-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  /* Room the phone bottom bar takes, plus a small gap above it. */
+  --spacing-bar-clearance: calc(4.75rem + var(--spacing-safe-bottom));
 
   --color-theme-transition: rgb(255 255 255);
   --color-theme-dark: rgb(3 7 18);

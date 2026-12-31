@@ -7,9 +7,11 @@ import { ActionButtons } from "~/components/action-buttons";
 import { Footer } from "~/components/footer";
 import { Header } from "~/components/header";
 import { InteractionModal } from "~/components/interaction-modal";
+import { MobileBar } from "~/components/mobile-bar";
 import { SoundButton } from "~/components/sound";
 import { sounds } from "~/data/sounds";
 import { useQueryState } from "~/hooks/use-query-state";
+import { useRandomMode } from "~/hooks/use-random-mode";
 import { useThemeStore } from "~/stores/theme-store";
 import { useUserInteractionStore } from "~/stores/user-interaction-store";
 
@@ -19,6 +21,8 @@ export function Home() {
   const setUserHasInteracted = useUserInteractionStore(
     (state) => state.setUserHasInteracted
   );
+
+  useRandomMode();
 
   const [querySounds] = useQueryState("sounds");
 
@@ -37,17 +41,18 @@ export function Home() {
   });
 
   return (
-    <div className="text-foreground mx-auto flex min-h-dvh w-fit flex-col justify-between gap-16 px-5 pt-2">
+    <div className="text-foreground xs:px-5 pt-safe-top pb-bar-clearance mx-auto flex min-h-dvh w-full max-w-md flex-col justify-between gap-4 px-3 sm:w-fit sm:max-w-none sm:gap-16 sm:pb-0">
       <Header />
       <main className="flex flex-1 flex-col gap-3">
         <ActionButtons />
-        <div className="xs:grid-cols-3 mx-auto grid w-fit grid-cols-2 gap-6 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+        <div className="xs:grid-cols-3 mx-auto grid w-full grid-cols-2 justify-items-center gap-x-2 gap-y-6 sm:w-fit sm:grid-cols-4 sm:gap-x-6 md:grid-cols-5 lg:grid-cols-6">
           {sounds.map((sound) => (
             <SoundButton key={sound.id} sound={sound} />
           ))}
         </div>
       </main>
       <Footer />
+      <MobileBar />
       <InteractionModal />
     </div>
   );
