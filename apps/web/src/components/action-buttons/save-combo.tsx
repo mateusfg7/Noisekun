@@ -49,16 +49,18 @@ export function SaveCombo() {
       }}
     >
       {showInput ? (
-        <Input
-          aria-label="Combo name"
-          autoFocus
-          className="h-6 w-32"
-          data-testid="combo-name-input"
-          disabled={disabled}
-          onChange={(event) => setComboName(event.target.value)}
-          placeholder="combo name..."
-          value={comboName}
-        />
+        <div className="animate-in fill-mode-backwards fade-in-0 zoom-in-95 motion-reduce:zoom-in-100 origin-right duration-200 ease-out">
+          <Input
+            aria-label="Combo name"
+            autoFocus
+            className="h-6 w-32"
+            data-testid="combo-name-input"
+            disabled={disabled}
+            onChange={(event) => setComboName(event.target.value)}
+            placeholder="combo name..."
+            value={comboName}
+          />
+        </div>
       ) : null}
       <Button
         disabled={disabled}
@@ -68,7 +70,14 @@ export function SaveCombo() {
         variant="secondary"
       >
         <span className="inline-flex w-8 justify-center">
-          {showSuccess ? <CheckIcon aria-label="Saved" /> : "save"}
+          {showSuccess ? (
+            <CheckIcon
+              aria-label="Saved"
+              className="animate-in fill-mode-backwards fade-in-0 zoom-in-95 motion-reduce:zoom-in-100 duration-200 ease-out"
+            />
+          ) : (
+            "save"
+          )}
         </span>
       </Button>
     </form>
