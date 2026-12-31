@@ -123,7 +123,10 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
       <audio
         loop
         onCanPlay={() => {
-          setSoundState({ ...localSoundState, loaded: true });
+          // Also fires each time the sound starts over.
+          if (!localSoundState.loaded) {
+            setSoundState({ ...localSoundState, loaded: true });
+          }
         }}
         preload="auto"
         ref={soundRef}
