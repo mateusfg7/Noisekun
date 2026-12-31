@@ -100,7 +100,7 @@ export function ConfigModal({
               Minutes
             </FieldLabel>
             <Input
-              className="h-11 w-20 text-center sm:h-10"
+              className="h-11 w-20 text-center sm:h-9"
               data-testid="minutes-input"
               id="minutes"
               inputMode="numeric"

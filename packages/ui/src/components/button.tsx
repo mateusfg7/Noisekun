@@ -21,23 +21,23 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-10 gap-2 px-4 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+          "h-9 gap-2 px-3.5 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-8 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-11 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-10",
+        lg: "h-10 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        icon: "size-9",
         "icon-xs":
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
         "icon-sm":
           "size-8 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-11",
-        pill: "h-10 gap-1.5 rounded-full px-4 text-sm tracking-wider disabled:opacity-75 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
+        "icon-lg": "size-10",
+        pill: "h-9 gap-1.5 rounded-full px-3.5 text-sm tracking-wider disabled:opacity-75 has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
         bar: "aria-pressed:bg-foreground/20 h-13 min-w-0 flex-1 flex-col gap-1 rounded-[1.25rem] text-[0.6875rem] leading-none tracking-wide [&_svg:not([class*='size-'])]:size-5",
         // A 44px touch target on phones, the size of a pill from `sm` up.
         timer:
-          "h-11 rounded-full px-5 text-lg tracking-wider sm:h-10 sm:px-4 sm:text-base",
+          "h-11 rounded-full px-5 text-lg tracking-wider sm:h-9 sm:px-3.5 sm:text-sm",
         "icon-pill":
-          "size-11 rounded-full sm:size-10 [&_svg:not([class*='size-'])]:size-5",
+          "size-11 rounded-full sm:size-9 [&_svg:not([class*='size-'])]:size-5 sm:[&_svg:not([class*='size-'])]:size-4.5",
       },
     },
     defaultVariants: {
