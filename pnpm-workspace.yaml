@@ -11,3 +11,7 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - lucide-react@1.77.0
+
+permissions:
+  ultracite:
+    skills: true
