@@ -28,6 +28,7 @@ export default defineConfig({
     ...core.ignorePatterns,
     ".github/**",
     ".claude/**",
+    ".gemini/**",
     ".agents/**",
     // shadcn components are vendored from the registry: update them with
     // `shadcn add --diff` rather than hand-editing them to satisfy lint.
