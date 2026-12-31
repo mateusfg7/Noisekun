@@ -23,7 +23,8 @@ export const themeList: ThemeAttrs[] = [
   },
   {
     id: "transition-theme",
-    preview: "animate-background-change-sm text-theme-transition!",
+    preview:
+      "animate-background-change-sm bg-(--shifting-color) text-theme-transition!",
     title: "Transition",
   },
   {

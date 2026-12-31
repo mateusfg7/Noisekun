@@ -13,6 +13,7 @@ import { sounds } from "~/data/sounds";
 import { useQueryState } from "~/hooks/use-query-state";
 import { useRandomMode } from "~/hooks/use-random-mode";
 import { applyTheme, crossfadeToTheme } from "~/lib/apply-theme";
+import { syncShiftingColor } from "~/lib/sync-shifting-color";
 import { useThemeStore } from "~/stores/theme-store";
 import { useUserInteractionStore } from "~/stores/user-interaction-store";
 
@@ -37,6 +38,8 @@ export function Home() {
       applyTheme(currTheme);
     }
   }, [currTheme, isThemePicked]);
+
+  useEffect(() => syncShiftingColor(), []);
 
   // Only the initial URL matters: a shared link with sounds needs a click
   // before autoplay is allowed, anything else counts as interacted.
