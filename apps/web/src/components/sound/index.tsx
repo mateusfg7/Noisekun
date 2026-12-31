@@ -39,6 +39,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
   });
 
   const soundRef = useRef<HTMLAudioElement>(null);
+  const isTouchRef = useRef(false);
 
   const storedSound = useSoundsStateStore((state) =>
     state.sounds.find((item) => item.id === sound.id)
@@ -138,14 +139,22 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         data-loaded={localSoundState.loaded}
         data-umami-event={sound.title}
         disabled={!localSoundState.loaded}
-        onClick={() => {
+        onClick={(event) => {
+          // Touch has no hover, so the icon plays when a tap turns it on.
+          if (isTouchRef.current && !localSoundState.active) {
+            void playIcon(event.currentTarget);
+          }
+
           setSoundState({
             ...localSoundState,
             active: !localSoundState.active,
           });
         }}
+        onPointerDown={(event) => {
+          isTouchRef.current = event.pointerType === "touch";
+        }}
         onPointerEnter={(event) => {
-          // A tap also fires this, but there is no hover to respond to.
+          // A tap also fires this, but it plays the icon on click instead.
           if (event.pointerType !== "touch") {
             void playIcon(event.currentTarget);
           }
