@@ -42,7 +42,7 @@ function startRandomMode({
     const { setSound, sounds } = useSoundsStateStore.getState();
     const currentSound = sounds.find((sound) => sound.id === soundId);
 
-    if (!currentSound?.active) {
+    if (currentSound?.active !== true) {
       return;
     }
 
@@ -50,10 +50,9 @@ function startRandomMode({
 
     // Only queue the next step once this one is applied.
     timeouts.push(
-      setTimeout(
-        () => setVolumeStep(soundId, volumeSteps, index + 1),
-        stepDuration
-      )
+      setTimeout(() => {
+        setVolumeStep(soundId, volumeSteps, index + 1);
+      }, stepDuration)
     );
   }
 

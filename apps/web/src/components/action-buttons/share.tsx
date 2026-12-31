@@ -9,7 +9,9 @@ export function Share() {
     <Button
       data-umami-event="Share Button"
       disabled={!hasActiveSounds}
-      onClick={share}
+      onClick={() => {
+        void share();
+      }}
       size="pill"
       title="Share current combo"
       variant="secondary"

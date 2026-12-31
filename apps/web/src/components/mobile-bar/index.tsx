@@ -45,7 +45,9 @@ export function MobileBar() {
         <Button
           aria-pressed={randomMode}
           data-umami-event="Enable/Disable Random Mode"
-          onClick={() => setRandomMode(!randomMode)}
+          onClick={() => {
+            setRandomMode(!randomMode);
+          }}
           size="bar"
           variant="ghost"
         >
@@ -56,7 +58,9 @@ export function MobileBar() {
         <Button
           data-umami-event="Share Button"
           disabled={!hasActiveSounds}
-          onClick={share}
+          onClick={() => {
+            void share();
+          }}
           size="bar"
           variant="ghost"
         >

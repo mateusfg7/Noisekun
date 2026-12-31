@@ -16,5 +16,7 @@ type PomodoroStore = {
 
 export const usePomodoroStore = create<PomodoroStore>((set) => ({
   pomodoroStatus: PomodoroStatus.idle,
-  setPomodoroStatus: (newStatus) => set(() => ({ pomodoroStatus: newStatus })),
+  setPomodoroStatus: (newStatus) => {
+    set(() => ({ pomodoroStatus: newStatus }));
+  },
 }));

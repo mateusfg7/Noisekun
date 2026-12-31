@@ -64,7 +64,9 @@ export function SaveComboModal() {
               autoFocus
               className="h-11"
               enterKeyHint="done"
-              onChange={(event) => setName(event.target.value)}
+              onChange={(event) => {
+                setName(event.target.value);
+              }}
               placeholder="combo name..."
               value={name}
             />

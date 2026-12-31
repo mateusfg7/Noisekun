@@ -104,7 +104,9 @@ export function ConfigModal({
               data-testid="minutes-input"
               id="minutes"
               inputMode="numeric"
-              onChange={(event) => updateTime(event.target.value)}
+              onChange={(event) => {
+                updateTime(event.target.value);
+              }}
               value={padZero(localMinutes)}
             />
           </Field>
@@ -112,7 +114,9 @@ export function ConfigModal({
         <ModalFooter>
           <Button
             data-umami-event="Reset pomodoro config"
-            onClick={() => setLocalMinutes(DEFAULT_MINUTES)}
+            onClick={() => {
+              setLocalMinutes(DEFAULT_MINUTES);
+            }}
             variant="ghost"
           >
             Reset

@@ -36,8 +36,11 @@ export function VolumeControllerSlider({
       id={id}
       max={maxValue}
       min={minValue}
-      // SAFETY: `value` is a single number, so Base UI reports a single number.
-      onValueChange={(value) => handleVolume(value as number)}
+      onValueChange={(value) => {
+        // SAFETY: `value` is a single number, so Base UI reports a single number.
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- see above
+        handleVolume(value as number);
+      }}
       title={title}
       value={rangeValue}
     />

@@ -20,7 +20,7 @@ let latestTheme: Theme | null = null;
 async function preloadScene(theme: Theme) {
   const scene = SCENES[theme];
 
-  if (!scene) {
+  if (scene === undefined) {
     return;
   }
 
@@ -70,9 +70,9 @@ export async function crossfadeToTheme(theme: Theme) {
   }
 
   // The browser runs this a frame later, so use whatever was picked last.
-  const transition = document.startViewTransition(() =>
-    setThemeAttribute(latestTheme ?? theme)
-  );
+  const transition = document.startViewTransition(() => {
+    setThemeAttribute(latestTheme ?? theme);
+  });
 
   // Rejects when the fade is skipped, e.g. by a newer one or in a hidden tab.
   // The theme is still applied then.

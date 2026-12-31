@@ -148,7 +148,13 @@ export function ConfigMenu() {
 
   return (
     <Modal
-      onOpenChange={(open) => (open ? setIsOpen(true) : handleCancel())}
+      onOpenChange={(open) => {
+        if (open) {
+          setIsOpen(true);
+        } else {
+          handleCancel();
+        }
+      }}
       open={isOpen}
     >
       <ModalTrigger

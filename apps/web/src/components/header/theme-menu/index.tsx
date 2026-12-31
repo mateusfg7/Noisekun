@@ -82,7 +82,9 @@ export function ThemeMenu() {
               className="group/theme"
               data-umami-event={`Select ${theme.title} Theme`}
               key={theme.id}
-              onClick={() => handleTheme(theme.id)}
+              onClick={() => {
+                handleTheme(theme.id);
+              }}
             >
               <span
                 className={cn(

@@ -8,7 +8,9 @@ function subscribe(onChange: () => void) {
 
   query.addEventListener("change", onChange);
 
-  return () => query.removeEventListener("change", onChange);
+  return () => {
+    query.removeEventListener("change", onChange);
+  };
 }
 
 /**

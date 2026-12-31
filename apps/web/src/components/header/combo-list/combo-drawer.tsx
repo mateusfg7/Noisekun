@@ -142,7 +142,9 @@ export function ComboDrawer({
                     }
                     className="h-11 min-w-11"
                     data-umami-event="Delete combo"
-                    onClick={() => handleDelete(combo.id)}
+                    onClick={() => {
+                      handleDelete(combo.id);
+                    }}
                     size="lg"
                     variant={isConfirming ? "default" : "ghost"}
                   >

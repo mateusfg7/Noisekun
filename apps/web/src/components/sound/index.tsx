@@ -102,7 +102,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
   useDeepCompareEffect(() => {
     const soundState = getSoundState(sound.id);
 
-    if (!(soundState && localSoundState)) {
+    if (!soundState) {
       return;
     }
 
@@ -116,10 +116,13 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
     localSoundState.active && localSoundState.loaded && userHasInteracted;
 
   return (
+    // oxlint-disable-next-line github/a11y-no-title-attribute -- the tooltip names the icon on hover; the button has its own aria-label
     <div className="flex w-24 flex-col items-center gap-1" title={sound.title}>
       <audio
         loop
-        onCanPlay={() => setSoundState({ ...localSoundState, loaded: true })}
+        onCanPlay={() => {
+          setSoundState({ ...localSoundState, loaded: true });
+        }}
         preload="auto"
         ref={soundRef}
       >
@@ -134,9 +137,12 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         data-loaded={localSoundState.loaded}
         data-umami-event={sound.title}
         disabled={!localSoundState.loaded}
-        onClick={() =>
-          setSoundState({ ...localSoundState, active: !localSoundState.active })
-        }
+        onClick={() => {
+          setSoundState({
+            ...localSoundState,
+            active: !localSoundState.active,
+          });
+        }}
         type="button"
       >
         <Icon className="size-16 shrink-0" />

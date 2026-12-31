@@ -9,7 +9,12 @@ import shadcn from "ultracite/oxlint/shadcn";
 import tanstack from "ultracite/oxlint/tanstack";
 import vitest from "ultracite/oxlint/vitest";
 
-const jsPlugins = selectJsPlugins(["sonarjs", "react-doctor"]);
+const jsPlugins = selectJsPlugins([
+  "github",
+  "tsdoc",
+  "react-doctor",
+  "sonarjs",
+]);
 
 export default defineConfig({
   env: core.env,
@@ -36,6 +41,8 @@ export default defineConfig({
   ],
   // Re-declared on the root so dependency analyzers see the plugin packages.
   jsPlugins: [...jsPlugins.jsPlugins, ...shadcn.jsPlugins],
+  // Lets the rules that need type information run, through oxlint-tsgolint.
+  options: { typeAware: true },
   // oxlint does not merge `settings` from extended configs.
   settings: jsPluginSettings,
   rules: {

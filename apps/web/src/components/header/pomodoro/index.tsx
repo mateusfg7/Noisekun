@@ -52,7 +52,8 @@ export function Pomodoro() {
   const alarmRef = useRef<HTMLAudioElement>(null);
 
   const startAlarm = useCallback(() => {
-    alarmRef.current?.play();
+    // Playback can be refused; the time still pulses then.
+    alarmRef.current?.play().catch(() => null);
     setIsRinging(true);
   }, []);
 
@@ -115,7 +116,9 @@ export function Pomodoro() {
       }, 1000);
     }
 
-    return () => clearTimeout(timeoutId);
+    return () => {
+      clearTimeout(timeoutId);
+    };
   }, [isTicking, remainingTime, setPomodoroStatus, startAlarm]);
 
   return (
