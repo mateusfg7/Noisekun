@@ -7,6 +7,7 @@ import { PomodoroStatus, usePomodoroStore } from "~/stores/pomodoro-store";
 import { padZero } from "~/utils/pad-zero";
 
 import { ConfigModal } from "./config-modal";
+import { FinishModal } from "./finish-modal";
 
 const STORAGE_KEY = "default-timer-minutes";
 const DEFAULT_MINUTES = 25;
@@ -130,7 +131,7 @@ export function Pomodoro() {
         setEndsAt(null);
         setPomodoroStatus(PomodoroStatus.stopped);
         setIsRinging(true);
-        // Playback can be refused; the time still pulses then.
+        // Playback can be refused; the modal still opens then.
         alarmRef.current?.play().catch(() => null);
       }, endsAt - Date.now());
     }
@@ -180,6 +181,12 @@ export function Pomodoro() {
       >
         {isTicking ? <PauseIcon /> : <PlayIcon />}
       </Button>
+
+      <FinishModal
+        isOpen={isRinging}
+        onRestart={handleToggle}
+        onStop={resetTimer}
+      />
     </div>
   );
 }
