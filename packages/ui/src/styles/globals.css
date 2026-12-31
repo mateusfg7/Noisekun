@@ -281,11 +281,12 @@
 /*
  * The transition theme has no fixed surface. Popups run the page's animation
  * themselves, on the container they are portalled into, and derive their tokens
- * from it (above). `syncShiftingColor` in the web app keeps them in step.
+ * (above) from a darker shade of it. `syncShiftingColor` in the web app keeps
+ * them in step.
  */
 [data-theme="transition-theme"]
   :is([data-base-ui-portal], [data-sonner-toaster]) {
-  --theme-surface: var(--shifting-color);
+  --theme-surface: color-mix(in oklab, var(--shifting-color), black 25%);
   animation: var(--animate-background-change);
 }
 
