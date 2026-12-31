@@ -29,7 +29,6 @@ export function ThemeDrawer({ currentTheme, onSelect }: Props) {
       <ModalTrigger
         render={
           <Button
-            className="size-11"
             data-umami-event="Open theme menu"
             size="icon-pill"
             title="Toggle theme menu"
@@ -37,7 +36,7 @@ export function ThemeDrawer({ currentTheme, onSelect }: Props) {
           />
         }
       >
-        <PaintbrushIcon className="size-5" />
+        <PaintbrushIcon />
       </ModalTrigger>
       <ModalContent>
         <ModalHeader>

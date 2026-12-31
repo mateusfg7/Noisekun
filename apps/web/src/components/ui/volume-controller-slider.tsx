@@ -30,7 +30,7 @@ export function VolumeControllerSlider({
     <Slider
       aria-label={label}
       className={cn(
-        "group/slider **:data-[slot=slider-thumb]:bg-foreground **:data-[slot=slider-range]:bg-foreground **:data-[slot=slider-thumb]:size-3 **:data-[slot=slider-thumb]:border-none md:**:data-[slot=slider-thumb]:opacity-0 md:focus-within:**:data-[slot=slider-thumb]:opacity-100 md:hover:**:data-[slot=slider-thumb]:opacity-100",
+        "group/slider **:data-[slot=slider-thumb]:bg-foreground **:data-[slot=slider-range]:bg-foreground **:data-[slot=slider-thumb]:border-none md:**:data-[slot=slider-thumb]:opacity-0 md:focus-within:**:data-[slot=slider-thumb]:opacity-100 md:hover:**:data-[slot=slider-thumb]:opacity-100",
         className
       )}
       id={id}

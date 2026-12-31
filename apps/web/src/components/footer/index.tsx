@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 const FooterLink = ({ children, ...props }: ComponentProps<"a">) => (
   <a
-    className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+    className="hover:text-foreground py-1 underline-offset-4 transition-colors hover:underline"
     rel="noreferrer"
     target="_blank"
     {...props}

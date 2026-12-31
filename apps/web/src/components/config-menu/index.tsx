@@ -161,14 +161,13 @@ export function ConfigMenu() {
         render={
           <Button
             data-umami-event="Open config menu"
-            className="size-11 sm:size-8"
             size="icon-pill"
             title="Open config menu"
             variant="ghost"
           />
         }
       >
-        <SettingsIcon className="size-5 sm:size-4" />
+        <SettingsIcon />
       </ModalTrigger>
       <ModalContent>
         <ModalHeader>

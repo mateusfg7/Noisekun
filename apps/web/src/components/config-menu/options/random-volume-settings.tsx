@@ -46,7 +46,7 @@ function Setting({ id, label, unit, option, scale = 1 }: SettingProps) {
         )}
       </FieldLabel>
       <Input
-        className="h-11 w-20 text-center sm:h-8"
+        className="h-11 w-20 text-center sm:h-10"
         id={id}
         min={0}
         onChange={(event) => {

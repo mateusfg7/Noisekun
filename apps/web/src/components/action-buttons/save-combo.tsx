@@ -44,7 +44,7 @@ export function SaveCombo() {
 
   return (
     <form
-      className="flex gap-1"
+      className="peer flex gap-1"
       onSubmit={(event) => {
         event.preventDefault();
         handleSubmit();
@@ -55,7 +55,7 @@ export function SaveCombo() {
           <Input
             aria-label="Combo name"
             autoFocus
-            className="h-6 w-32"
+            className="w-36"
             data-testid="combo-name-input"
             disabled={disabled}
             onChange={(event) => {
@@ -73,7 +73,7 @@ export function SaveCombo() {
         type="submit"
         variant="secondary"
       >
-        <span className="inline-flex w-8 justify-center">
+        <span className="inline-flex w-9 justify-center">
           {showSuccess ? (
             <CheckIcon
               aria-label="Saved"
