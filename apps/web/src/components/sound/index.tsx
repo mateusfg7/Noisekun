@@ -133,7 +133,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
       <button
         aria-label={sound.title}
         aria-pressed={isActive}
-        className="text-foreground/70 data-[loaded='false']:animate-loading data-[loaded='true']:animate-loaded active:bg-foreground/10 data-[active='true']:bg-foreground/10 data-[active='true']:text-foreground data-[active='true']:ring-foreground/25 data-[loaded='true']:md:hover:bg-foreground/5 data-[loaded='true']:md:hover:text-foreground focus-visible:ring-foreground transition-tile flex aspect-square w-full cursor-wait items-center justify-center rounded-md ring-1 ring-transparent outline-none focus-visible:ring-2 data-[loaded='true']:cursor-pointer motion-safe:enabled:active:scale-97"
+        className="text-foreground/70 data-[loaded='false']:animate-loading data-[loaded='true']:animate-loaded active:bg-foreground/10 data-[active='true']:bg-foreground/10 data-[active='true']:text-foreground data-[active='true']:ring-foreground/25 data-[loaded='true']:md:hover:bg-foreground/5 data-[loaded='true']:md:hover:text-foreground focus-visible:ring-foreground transition-tile flex aspect-square w-full cursor-wait items-center justify-center overflow-hidden rounded-md ring-1 ring-transparent outline-none focus-visible:ring-2 data-[loaded='true']:cursor-pointer motion-safe:enabled:active:scale-97"
         data-active={isActive}
         data-loaded={localSoundState.loaded}
         data-umami-event={sound.title}
@@ -152,7 +152,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         }}
         type="button"
       >
-        <Icon className="size-16 shrink-0" />
+        <Icon className="size-16 shrink-0 overflow-visible" />
       </button>
       <VolumeController
         handleSoundVolume={(volume) => {

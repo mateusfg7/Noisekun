@@ -1,6 +1,6 @@
 /**
- * Plays a sound icon's animation once. The icons style themselves with the
- * `playing:` variant, which follows the attribute set here.
+ * Plays a sound icon's animation once. The animations live next to the icons, in
+ * icons.module.css, and follow the attribute set here.
  *
  * It always runs to the end, even if the pointer leaves: a plain `:hover`
  * would snap the icon back halfway through.
