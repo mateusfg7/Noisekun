@@ -102,11 +102,7 @@
     animation-delay: 200ms;
   }
 
-  /* Trees: birds take off and leave the branches shaking. */
-  [data-playing] .trees {
-    transform-origin: 52px 93px;
-    animation: trees 1100ms ease-in-out;
-  }
+  /* Trees: two birds take off. The trees stay still. */
   [data-playing] .bird {
     animation: bird 1200ms ease-in 100ms;
   }
@@ -418,21 +414,6 @@
     transform: translateY(-14px);
     opacity: 0;
     animation-timing-function: ease-out;
-  }
-}
-
-@keyframes trees {
-  15% {
-    transform: rotate(2.5deg);
-  }
-  35% {
-    transform: rotate(-2deg);
-  }
-  58% {
-    transform: rotate(1.2deg);
-  }
-  80% {
-    transform: rotate(-0.6deg);
   }
 }
 
