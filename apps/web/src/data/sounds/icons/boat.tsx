@@ -21,9 +21,9 @@ export const BoatIcon = (props: SVGProps<SVGSVGElement>) => (
       opacity={0}
       stroke="currentColor"
       strokeLinecap="round"
-      strokeLinejoin="round"
       strokeWidth={3}
-      d="M9 94q7-6 14 0t14 0t14 0t14 0t14 0t14 0"
+      strokeDasharray="93.4 280"
+      d="M-33 94q7-6 14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0t14 0"
     />
   </svg>
 );

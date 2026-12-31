@@ -60,9 +60,13 @@
     animation-delay: 240ms;
   }
 
-  /* Beach: the wave pulls back, then washes up the shore. */
+  /*
+   * Water: the line runs along its own curve, out on the left, and the next one
+   * follows it in. --flow-to is the dash offset at rest plus one dash and gap.
+   */
   [data-playing] .surf {
-    animation: surf 1700ms ease-in-out;
+    --flow-to: 75.1;
+    animation: flow 2000ms ease-in-out;
   }
 
   /* Diving: the mask goes under, and bubbles leave the snorkel. */
@@ -82,16 +86,12 @@
     animation-delay: 850ms;
   }
 
-  /* Stream: the water flows past, with more right behind it. */
   [data-playing] .stream {
-    animation: stream 1500ms ease-in-out;
+    --flow-to: 112.2;
+    animation: flow 1800ms ease-in-out;
   }
   [data-playing] .stream:nth-child(2) {
-    animation-delay: 180ms;
-  }
-  [data-playing] .streamNext {
-    opacity: 1;
-    transform: translateX(-124px);
+    animation-delay: 200ms;
   }
 
   /* Waterfall: water drops into the foam and keeps coming. */
@@ -357,14 +357,9 @@
   }
 }
 
-@keyframes surf {
-  35% {
-    transform: translate(10px, 5px);
-    opacity: 0.3;
-  }
-  65% {
-    transform: translate(-7px, -2px);
-    opacity: 1;
+@keyframes flow {
+  to {
+    stroke-dashoffset: var(--flow-to);
   }
 }
 
@@ -391,13 +386,6 @@
   to {
     transform: translateY(-34px) scale(1.1);
     opacity: 0;
-  }
-}
-
-/* 124 is as far as streamNext waits, so it lands where the first one was. */
-@keyframes stream {
-  to {
-    transform: translateX(124px);
   }
 }
 
@@ -753,18 +741,15 @@
   }
 }
 
+/* In from the right edge of the tile, out at the left. */
 @keyframes swell {
   from {
-    transform: translateX(22px);
-    opacity: 0;
-  }
-  20%,
-  75% {
+    stroke-dashoffset: -189;
     opacity: 1;
   }
   to {
-    transform: translateX(-22px);
-    opacity: 0;
+    stroke-dashoffset: 96;
+    opacity: 1;
   }
 }
 
