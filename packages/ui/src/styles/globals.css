@@ -4,6 +4,14 @@
 
 /* Every Noisekun theme is dark except the light one. */
 @custom-variant dark (&:is([data-theme]:not([data-theme="light-theme"]) *));
+/* Inside a sound tile whose icon is playing its hover animation. */
+@custom-variant playing {
+  @media (prefers-reduced-motion: no-preference) {
+    &:is([data-playing] *) {
+      @slot;
+    }
+  }
+}
 @source "../../../apps/**/*.{ts,tsx}";
 @source "../**/*.{ts,tsx}";
 
@@ -48,6 +56,19 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --font-sans: var(--font-sans);
+
+  /* Sound icons. Each one plays once and ends where it started. Icons tune
+     them through the --icon-* variables, in units of their viewBox. They
+     have to be inline: otherwise --icon-delay is read from :root, not the icon. */
+  --animate-icon-drift: icon-drift 600ms ease-in-out var(--icon-delay, 0ms);
+  --animate-icon-fall: icon-fall 600ms linear var(--icon-delay, 0ms);
+  --animate-icon-flash: icon-flash 600ms linear;
+  --animate-icon-gust: icon-gust 900ms ease-in-out var(--icon-delay, 0ms);
+  --animate-icon-rattle: icon-rattle 600ms ease-in-out;
+  --animate-icon-spin: icon-spin 900ms ease-in-out;
+  --animate-icon-stretch: icon-stretch 600ms ease-in-out var(--icon-delay, 0ms);
+  --animate-icon-sway: icon-sway 800ms ease-in-out;
+  --animate-icon-twinkle: icon-twinkle 600ms ease-in-out var(--icon-delay, 0ms);
 }
 
 @layer base {
@@ -188,6 +209,93 @@
     }
     50% {
       opacity: 0.5;
+    }
+  }
+
+  @keyframes icon-drift {
+    50% {
+      transform: translate(var(--icon-x, 0), var(--icon-y, 0));
+    }
+  }
+
+  /* Leaves on one side and comes back in from the other. */
+  @keyframes icon-fall {
+    50% {
+      transform: translate(var(--icon-x, 0), var(--icon-y, 0));
+      opacity: 0;
+    }
+    50.01% {
+      transform: translate(
+        calc(var(--icon-x, 0px) * -1),
+        calc(var(--icon-y, 0px) * -1)
+      );
+      opacity: 0;
+      animation-timing-function: var(--ease-out);
+    }
+  }
+
+  @keyframes icon-flash {
+    15%,
+    55% {
+      opacity: 0.15;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+
+  /* Wipes a line out and draws it again in the same direction. The line needs
+     pathLength={1}. */
+  @keyframes icon-gust {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: var(--icon-end, 2);
+    }
+  }
+
+  @keyframes icon-rattle {
+    20%,
+    60% {
+      transform: translateY(-2px);
+    }
+    40%,
+    80% {
+      transform: translateY(1px);
+    }
+  }
+
+  @keyframes icon-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes icon-stretch {
+    35% {
+      transform: scaleY(var(--icon-scale));
+    }
+    70% {
+      transform: scaleY(1.08);
+    }
+  }
+
+  @keyframes icon-sway {
+    30% {
+      transform: rotate(var(--icon-turn));
+    }
+    65% {
+      transform: rotate(calc(var(--icon-turn) * -0.6));
+    }
+  }
+
+  @keyframes icon-twinkle {
+    50% {
+      transform: scale(0.7);
+      opacity: 0.3;
     }
   }
 }
