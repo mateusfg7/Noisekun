@@ -5,6 +5,7 @@ import { useDeepCompareEffect, useMount } from "react-use";
 import type { Sound } from "~/data/sounds";
 import { useFadedPlayback } from "~/hooks/use-faded-playback";
 import { useQueryState } from "~/hooks/use-query-state";
+import { playIcon } from "~/lib/play-icon";
 import { useGlobalVolumeStore } from "~/stores/global-volume-store";
 import { PomodoroStatus, usePomodoroStore } from "~/stores/pomodoro-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
@@ -142,6 +143,12 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
             ...localSoundState,
             active: !localSoundState.active,
           });
+        }}
+        onPointerEnter={(event) => {
+          // A tap also fires this, but there is no hover to respond to.
+          if (event.pointerType !== "touch") {
+            void playIcon(event.currentTarget);
+          }
         }}
         type="button"
       >
