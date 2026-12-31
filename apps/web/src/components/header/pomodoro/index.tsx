@@ -70,6 +70,10 @@ export function Pomodoro() {
     localStorage.setItem(STORAGE_KEY, String(nextTotalSeconds / 60));
 
     setPomodoroStatus(PomodoroStatus.idle);
+
+    if (alarmIsRingingRef.current) {
+      stopAlarm();
+    }
   }
 
   const resetTimer = () => {
