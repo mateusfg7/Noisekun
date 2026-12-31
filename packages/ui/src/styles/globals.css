@@ -75,6 +75,14 @@
  * inherit it too.
  */
 
+/* Animated by background-change. It doesn't inherit, so a frame only restyles
+   the element that runs the animation, not the whole page. */
+@property --shifting-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: rgb(4 133 180);
+}
+
 @theme {
   --breakpoint-xs: 350px;
   --breakpoint-2xs: 500px;
@@ -107,59 +115,59 @@
   @keyframes background-change {
     0%,
     100% {
-      background-color: #0485b4;
+      --shifting-color: #0485b4;
     }
     5.26% {
-      background-color: #0d7ab5;
+      --shifting-color: #0d7ab5;
     }
     10.53% {
-      background-color: #16528e;
+      --shifting-color: #16528e;
     }
     15.79% {
-      background-color: #004761;
+      --shifting-color: #004761;
     }
     21.05% {
-      background-color: #0a615c;
+      --shifting-color: #0a615c;
     }
     26.32% {
-      background-color: #147b57;
+      --shifting-color: #147b57;
     }
     31.58% {
-      background-color: #226d6c;
+      --shifting-color: #226d6c;
     }
     36.84% {
-      background-color: #2f5e81;
+      --shifting-color: #2f5e81;
     }
     42.11% {
-      background-color: #4940aa;
+      --shifting-color: #4940aa;
     }
     47.37%,
     52.63% {
-      background-color: #5a3080;
+      --shifting-color: #5a3080;
     }
     57.89% {
-      background-color: #4940aa;
+      --shifting-color: #4940aa;
     }
     63.16% {
-      background-color: #2f5e81;
+      --shifting-color: #2f5e81;
     }
     68.42% {
-      background-color: #226d6c;
+      --shifting-color: #226d6c;
     }
     73.68% {
-      background-color: #147b57;
+      --shifting-color: #147b57;
     }
     78.95% {
-      background-color: #0a615c;
+      --shifting-color: #0a615c;
     }
     84.21% {
-      background-color: #004761;
+      --shifting-color: #004761;
     }
     89.47% {
-      background-color: #16528e;
+      --shifting-color: #16528e;
     }
     94.74% {
-      background-color: #0d7ab5;
+      --shifting-color: #0d7ab5;
     }
   }
 
@@ -241,7 +249,9 @@
 }
 
 :root,
-[data-theme] {
+[data-theme],
+[data-base-ui-portal],
+[data-sonner-toaster] {
   --background: var(--theme-surface);
   --foreground: var(--theme-ink);
   --card: var(--theme-surface);
@@ -263,14 +273,27 @@
   --radius: 0.625rem;
 }
 
-[data-theme="light-theme"] {
+[data-theme="light-theme"],
+[data-theme="light-theme"] :is([data-base-ui-portal], [data-sonner-toaster]) {
   --destructive: oklch(0.577 0.245 27.325);
+}
+
+/*
+ * The transition theme has no fixed surface. Popups run the page's animation
+ * themselves, on the container they are portalled into, and derive their tokens
+ * (above) from a darker shade of it. `syncShiftingColor` in the web app keeps
+ * them in step.
+ */
+[data-theme="transition-theme"]
+  :is([data-base-ui-portal], [data-sonner-toaster]) {
+  --theme-surface: color-mix(in oklab, var(--shifting-color), black 25%);
+  animation: var(--animate-background-change);
 }
 
 @layer base {
   /* The animated color runs underneath every theme; image themes cover it. */
   body {
-    @apply animate-background-change font-sans font-light;
+    @apply animate-background-change bg-(--shifting-color) font-sans font-light;
   }
 
   body::before {
