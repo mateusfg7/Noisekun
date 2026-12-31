@@ -1,18 +1,21 @@
 import { Button } from "@noisekun/ui/components/button";
 import { PauseIcon, PlayIcon, RotateCwIcon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useIsClient } from "~/hooks/use-is-client";
 import { PomodoroStatus, usePomodoroStore } from "~/stores/pomodoro-store";
 import { padZero } from "~/utils/pad-zero";
 
 import { ConfigModal } from "./config-modal";
+import { FinishModal } from "./finish-modal";
 
 const STORAGE_KEY = "default-timer-minutes";
 const DEFAULT_MINUTES = 25;
 const MAX_MINUTES = 99;
 
 const toTotalSeconds = (minutes: number) => Math.min(minutes, MAX_MINUTES) * 60;
+
+const getEndTime = (totalSeconds: number) => Date.now() + totalSeconds * 1000;
 
 const getMinutes = (totalSeconds: number) =>
   padZero(Math.floor(totalSeconds / 60));
@@ -41,7 +44,10 @@ export function Pomodoro() {
     null
   );
 
-  const [isTicking, setIsTicking] = useState(false);
+  // When the running timer ends, as a timestamp. `null` while it isn't running.
+  const [endsAt, setEndsAt] = useState<number | null>(null);
+  const isTicking = endsAt !== null;
+
   const [isRinging, setIsRinging] = useState(false);
 
   const defaultTimeInSec =
@@ -50,12 +56,6 @@ export function Pomodoro() {
   const remainingTime = remainingOverride ?? defaultTimeInSec;
 
   const alarmRef = useRef<HTMLAudioElement>(null);
-
-  const startAlarm = useCallback(() => {
-    // Playback can be refused; the time still pulses then.
-    alarmRef.current?.play().catch(() => null);
-    setIsRinging(true);
-  }, []);
 
   const stopAlarm = () => {
     alarmRef.current?.pause();
@@ -69,6 +69,10 @@ export function Pomodoro() {
     setRemainingOverride(null);
     localStorage.setItem(STORAGE_KEY, String(nextTotalSeconds / 60));
 
+    if (isTicking) {
+      setEndsAt(getEndTime(nextTotalSeconds));
+    }
+
     setPomodoroStatus(PomodoroStatus.idle);
 
     if (isRinging) {
@@ -78,6 +82,11 @@ export function Pomodoro() {
 
   const resetTimer = () => {
     setRemainingOverride(null);
+
+    if (isTicking) {
+      setEndsAt(getEndTime(defaultTimeInSec));
+    }
+
     setPomodoroStatus(PomodoroStatus.idle);
 
     if (isRinging) {
@@ -86,14 +95,17 @@ export function Pomodoro() {
   };
 
   const handleToggle = () => {
-    if (remainingTime === 0) {
-      setRemainingOverride(null);
-    }
+    if (isTicking) {
+      setEndsAt(null);
+      setPomodoroStatus(PomodoroStatus.stopped);
+    } else {
+      // A finished timer starts over.
+      const seconds = remainingTime || defaultTimeInSec;
 
-    setIsTicking(!isTicking);
-    setPomodoroStatus(
-      isTicking ? PomodoroStatus.stopped : PomodoroStatus.ticking
-    );
+      setRemainingOverride(seconds);
+      setEndsAt(getEndTime(seconds));
+      setPomodoroStatus(PomodoroStatus.ticking);
+    }
 
     if (isRinging) {
       stopAlarm();
@@ -101,25 +113,34 @@ export function Pomodoro() {
   };
 
   useEffect(() => {
+    let intervalId: ReturnType<typeof setInterval> | undefined;
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
-    if (isTicking) {
-      timeoutId = setTimeout(() => {
-        const nextRemaining = remainingTime - 1;
-        setRemainingOverride(nextRemaining);
-
-        if (nextRemaining === 0) {
-          setIsTicking(false);
-          setPomodoroStatus(PomodoroStatus.stopped);
-          startAlarm();
-        }
+    if (endsAt !== null) {
+      // Browsers slow down timers in background tabs, so read the time left
+      // from the clock instead of counting ticks.
+      intervalId = setInterval(() => {
+        const secondsLeft = Math.round((endsAt - Date.now()) / 1000);
+        setRemainingOverride(Math.max(secondsLeft, 1));
       }, 1000);
+
+      // Has its own timeout because a hidden tab may only run the interval
+      // once a minute.
+      timeoutId = setTimeout(() => {
+        setRemainingOverride(0);
+        setEndsAt(null);
+        setPomodoroStatus(PomodoroStatus.stopped);
+        setIsRinging(true);
+        // Playback can be refused; the modal still opens then.
+        alarmRef.current?.play().catch(() => null);
+      }, endsAt - Date.now());
     }
 
     return () => {
+      clearInterval(intervalId);
       clearTimeout(timeoutId);
     };
-  }, [isTicking, remainingTime, setPomodoroStatus, startAlarm]);
+  }, [endsAt, setPomodoroStatus]);
 
   return (
     <div className="flex items-center gap-2 leading-none">
@@ -160,6 +181,12 @@ export function Pomodoro() {
       >
         {isTicking ? <PauseIcon /> : <PlayIcon />}
       </Button>
+
+      <FinishModal
+        isOpen={isRinging}
+        onRestart={handleToggle}
+        onStop={resetTimer}
+      />
     </div>
   );
 }

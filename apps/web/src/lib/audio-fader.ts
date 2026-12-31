@@ -7,14 +7,19 @@ function clampVolume(volume: number) {
   return Math.min(1, Math.max(0, volume));
 }
 
+const STEP_MS = 16;
+
 type Fade = {
-  frame: number;
+  intervalId: ReturnType<typeof setInterval>;
   to: number;
 };
 
 /**
  * Ramps an audio element's volume over time. Only one fade runs at a time:
  * starting a new fade, or setting the volume directly, cancels the running one.
+ *
+ * It steps with an interval because animation frames stop in hidden tabs, where
+ * sounds still have to fade, e.g. when the pomodoro ends.
  */
 export class AudioFader {
   private readonly audio: HTMLAudioElement;
@@ -35,27 +40,25 @@ export class AudioFader {
     const from = this.audio.volume;
     const start = performance.now();
 
-    const step = (now: number) => {
+    const step = () => {
       const { fade } = this;
 
       if (!fade) {
         return;
       }
 
-      const progress = Math.min((now - start) / durationMs, 1);
+      const progress = Math.min((performance.now() - start) / durationMs, 1);
       this.audio.volume = clampVolume(from + (fade.to - from) * ease(progress));
 
       if (progress < 1) {
-        fade.frame = requestAnimationFrame(step);
-
         return;
       }
 
-      this.fade = null;
+      this.cancel();
       onComplete?.();
     };
 
-    this.fade = { frame: requestAnimationFrame(step), to };
+    this.fade = { intervalId: setInterval(step, STEP_MS), to };
   }
 
   /** Moves the end point of the running fade, so it lands on a new volume. */
@@ -75,7 +78,7 @@ export class AudioFader {
       return;
     }
 
-    cancelAnimationFrame(this.fade.frame);
+    clearInterval(this.fade.intervalId);
     this.fade = null;
   }
 }
