@@ -1,5 +1,5 @@
 import type React from "react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDeepCompareEffect, useMount } from "react-use";
 
 import type { Sound } from "~/data/sounds";
@@ -92,6 +92,33 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
     soundRef.current?.load();
   });
 
+  // A sound that couldn't load offline tries again once there's a connection.
+  useEffect(() => {
+    const retry = () => {
+      if (soundRef.current && !localSoundState.loaded) {
+        soundRef.current.crossOrigin = "anonymous";
+        soundRef.current.load();
+      }
+    };
+
+    window.addEventListener("online", retry);
+
+    return () => {
+      window.removeEventListener("online", retry);
+    };
+  }, [localSoundState.loaded]);
+
+  // The service worker can only save sounds requested with CORS. If the CDN
+  // doesn't allow it, play the sound without saving it.
+  const loadWithoutCors = () => {
+    const audio = soundRef.current;
+
+    if (audio && audio.crossOrigin !== null) {
+      audio.crossOrigin = null;
+      audio.load();
+    }
+  };
+
   const mountQueryParams = () => {
     const activeSounds = soundsStore
       .flatMap((item) => (item.active ? [`${item.id},${item.volume}`] : []))
@@ -121,6 +148,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
     // oxlint-disable-next-line github/a11y-no-title-attribute -- the tooltip names the icon on hover; the button has its own aria-label
     <div className="flex w-24 flex-col items-center" title={sound.title}>
       <audio
+        crossOrigin="anonymous"
         loop
         onCanPlay={() => {
           // Also fires each time the sound starts over.
@@ -131,7 +159,12 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         preload="auto"
         ref={soundRef}
       >
-        <source src={sound.file.url} type={sound.file.type} />
+        <source
+          onError={loadWithoutCors}
+          // The query skips copies cached before the CDN sent CORS headers.
+          src={`${sound.file.url}?cors`}
+          type={sound.file.type}
+        />
         <track kind="captions" />
       </audio>
       <button
