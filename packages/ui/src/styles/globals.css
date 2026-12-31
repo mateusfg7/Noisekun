@@ -95,6 +95,9 @@
   --color-theme-waterfall: rgb(217 249 157);
   --color-theme-camping: rgb(254 215 170);
 
+  /* A stronger curve than the default, so motion answers right away. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   --animate-background-change: background-change 300s infinite;
   --animate-background-change-sm: background-change 20s infinite;
   --animate-loading: loading 1.5s infinite;
@@ -291,6 +294,15 @@
 
 ::view-transition-group(drawer) {
   animation: none;
+}
+
+/* Sound tiles answer a press faster than they change color. */
+@utility transition-tile {
+  transition:
+    scale 160ms var(--ease-out),
+    color 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
 }
 
 /* Theme menu previews: still frames instead of the full-size GIFs. */
