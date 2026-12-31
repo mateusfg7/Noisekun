@@ -11,6 +11,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@noisekun/ui/components/dropdown-menu";
+import { useIsPhone } from "@noisekun/ui/hooks/use-is-phone";
 import { ListMusicIcon, Trash2Icon } from "lucide-react";
 
 import { useIsClient } from "~/hooks/use-is-client";
@@ -18,7 +19,11 @@ import { useComboStore } from "~/stores/combo-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useThemeStore } from "~/stores/theme-store";
 
+import { ComboDrawer } from "./combo-drawer";
+
 export function ComboList() {
+  const isPhone = useIsPhone();
+
   const setTheme = useThemeStore((set) => set.setTheme);
   const sounds = useSoundsStateStore((state) => state.sounds);
   const bulkUpdateSounds = useSoundsStateStore((state) => state.bulkUpdate);
@@ -47,6 +52,17 @@ export function ComboList() {
 
     bulkUpdateSounds([...disabledSounds, ...comboSounds]);
     setTheme(combo.theme);
+  }
+
+  if (isPhone) {
+    return (
+      <ComboDrawer
+        combos={combos}
+        isEmpty={isEmpty}
+        onDelete={deleteCombo}
+        onSelect={updateCombo}
+      />
+    );
   }
 
   return (
