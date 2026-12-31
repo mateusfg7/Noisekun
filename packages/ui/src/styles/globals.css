@@ -101,6 +101,7 @@
   --animate-background-change: background-change 300s infinite;
   --animate-background-change-sm: background-change 20s infinite;
   --animate-loading: loading 1.5s infinite;
+  --animate-loaded: loaded 300ms var(--ease-out) backwards;
   --animate-ringing: ringing 1.5s infinite;
 
   @keyframes background-change {
@@ -168,6 +169,14 @@
       opacity: 0.3;
     }
     50% {
+      opacity: 0.5;
+    }
+  }
+
+  /* Picks up where the loading pulse can end. A transition can't: it ignores
+     the value an animation leaves behind. */
+  @keyframes loaded {
+    from {
       opacity: 0.5;
     }
   }
