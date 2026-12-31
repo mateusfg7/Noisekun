@@ -13,7 +13,7 @@
     "@noisekun/ui": "workspace:*",
     "@serwist/turbopack": "9.5.15",
     "lucide-react": "1.96.0",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-use": "17.6.1",
