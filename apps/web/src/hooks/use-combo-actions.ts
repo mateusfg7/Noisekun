@@ -18,7 +18,7 @@ export function useComboActions() {
   const activeSounds = sounds.filter((sound) => sound.active);
 
   function save(name: string) {
-    saveCombo({ id: randomString(6), name, sounds: activeSounds, theme });
+    saveCombo({ id: randomString(6), sounds: activeSounds, name, theme });
   }
 
   async function share() {
@@ -36,5 +36,5 @@ export function useComboActions() {
     bulkSoundUpdate(sounds.map((sound) => ({ ...sound, active: false })));
   }
 
-  return { clear, hasActiveSounds: activeSounds.length > 0, save, share };
+  return { hasActiveSounds: activeSounds.length > 0, clear, save, share };
 }

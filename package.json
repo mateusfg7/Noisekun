@@ -18,14 +18,14 @@
   "devDependencies": {
     "@shadcn/lint": "0.2.5",
     "eslint-plugin-github": "6.1.2",
-    "eslint-plugin-sonarjs": "4.2.2",
+    "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-tsdoc": "0.5.4",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-plugin-react-doctor": "0.9.23",
     "oxlint-tsgolint": "7.1.2000",
     "turbo": "2.11.17",
-    "ultracite": "8.1.1"
+    "ultracite": "8.4.2"
   },
   "engines": {
     "node": ">=24"
