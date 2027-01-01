@@ -90,6 +90,7 @@ export class SeamlessLoop {
     const spare = new Audio();
     spare.loop = true;
     spare.preload = "auto";
+    spare.crossOrigin = this.current.crossOrigin;
     spare.src = this.current.currentSrc;
     this.watchForEnd(spare);
 

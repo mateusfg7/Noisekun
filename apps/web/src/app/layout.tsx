@@ -97,7 +97,13 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <SerwistProvider swUrl="/serwist/sw.js">
+        <SerwistProvider
+          // Sounds change the URL, but it's always the same page.
+          cacheOnNavigation={false}
+          // A reload would stop the sounds.
+          reloadOnOnline={false}
+          swUrl="/serwist/sw.js"
+        >
           {children}
           <Toaster
             // Clears the phone bottom bar.
