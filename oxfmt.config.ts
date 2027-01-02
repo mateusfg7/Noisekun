@@ -10,5 +10,6 @@ export default defineConfig({
     ".gemini/**",
     ".agents/**",
     "docs/archive/**",
+    "**/routeTree.gen.ts",
   ],
 });

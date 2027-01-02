@@ -1,0 +1,7 @@
+@import "@noisekun/ui/globals.css";
+@import "@fontsource/nunito/latin-300.css";
+@import "@fontsource/nunito/latin-600.css";
+
+:root {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
