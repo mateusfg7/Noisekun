@@ -5,6 +5,7 @@ import { ConfigMenu } from "~/components/config-menu";
 
 import { ComboList } from "./combo-list";
 import { GlobalVolumeController } from "./global-volume-controller";
+import { Playlist } from "./playlist";
 import { RandomModeButton } from "./random-controller";
 import { ThemeMenu } from "./theme-menu";
 
@@ -21,6 +22,7 @@ export const Header: React.FC = () => (
       </div>
       <ThemeMenu />
       <ComboList />
+      <Playlist />
       <ConfigMenu />
     </div>
   </header>

@@ -18,7 +18,9 @@ import { useState } from "react";
 import { useIsClient } from "~/hooks/use-is-client";
 import { useMessages } from "~/hooks/use-locale";
 import { playCombo, stopSounds } from "~/lib/play-combo";
+import { deleteCombo } from "~/lib/playlist-player";
 import { useComboStore } from "~/stores/combo-store";
+import { usePlaylistStore } from "~/stores/playlist-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 
 import { ComboDrawer } from "./combo-drawer";
@@ -29,7 +31,7 @@ export function ComboList() {
 
   const sounds = useSoundsStateStore((state) => state.sounds);
   const combos = useComboStore((state) => state.combos);
-  const deleteCombo = useComboStore((state) => state.deleteCombo);
+  const leavePlaylist = usePlaylistStore((state) => state.leave);
 
   // Combos are persisted in localStorage, so the server always renders the
   // list as empty; keep it that way until hydration finishes.
@@ -56,16 +58,19 @@ export function ComboList() {
   const playingId =
     matchingIds.find((id) => id === lastPickedId) ?? matchingIds[0] ?? null;
 
+  // Picking a combo by hand takes over from the playlist.
   function updateCombo(id: string) {
     const combo = combos.find((item) => item.id === id);
 
     if (combo) {
+      leavePlaylist();
       playCombo(combo);
     }
   }
 
   function toggleCombo(id: string) {
     if (id === playingId) {
+      leavePlaylist();
       stopSounds();
 
       return;

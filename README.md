@@ -33,6 +33,7 @@ _Listen to combinations of ambient sounds to **relax** or become more **producti
 - Enhance the look with 7 themes; the theme changes according to the combination of sounds
 - Pomodoro timer
 - Save sound combos
+- Playlist of combos, with a timer for each, loop, and shuffle
 - Share sound combo with theme
 - Browser persistent config (Pomodoro timer, volume, theme, and combos)
 
