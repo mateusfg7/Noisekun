@@ -46,7 +46,7 @@ pnpm install
 pnpm dev
 ```
 
-Then open <http://localhost:3000>. The sounds come from the Noisekun CDN, so there are no audio files to set up.
+Then open <http://localhost:3000>, or <http://localhost:3001> for the new [TanStack Start](https://tanstack.com/start) app, which is going to replace the Next.js one. The sounds come from the Noisekun CDN, so there are no audio files to set up.
 
 | Command          | What it does                  |
 | ---------------- | ----------------------------- |
@@ -56,10 +56,12 @@ Then open <http://localhost:3000>. The sounds come from the Noisekun CDN, so the
 | `pnpm check`     | Checks linting and formatting |
 | `pnpm fix`       | Fixes linting and formatting  |
 | `pnpm typecheck` | Checks the types              |
+| `pnpm test`      | Runs the tests                |
 
 | Path | What is there |
 | --- | --- |
 | [`apps/web`](apps/web) | The app |
+| [`apps/start`](apps/start) | The new app, for Cloudflare Workers |
 | [`apps/web/src/data/sounds`](apps/web/src/data/sounds) | The list of sounds and their icons |
 | [`apps/web/src/i18n`](apps/web/src/i18n) | The translations |
 | [`packages/ui`](packages/ui) | Shared components and the theme styles |
@@ -71,7 +73,7 @@ Thanks for your interest in contributing to Noisekun!
 
 - For a new feature or sound, [open an issue](https://github.com/mateusfg7/Noisekun/issues/new/choose) before you start, so we can discuss it first.
 - Create a branch from `main` and open a draft pull request early, so others know what you are working on.
-- Run `pnpm check` and `pnpm typecheck` before you ask for a review.
+- Run `pnpm check`, `pnpm typecheck` and `pnpm test` before you ask for a review.
 
 ## Contributors
 
