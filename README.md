@@ -73,6 +73,137 @@ Thanks for your interest in contributing to Noisekun!
 - Create a branch from `main` and open a draft pull request early, so others know what you are working on.
 - Run `pnpm check` and `pnpm typecheck` before you ask for a review.
 
+## Contributors
+
+<!-- Updated by .github/workflows/contributors.yml -->
+
+<!-- prettier-ignore-start -->
+<!-- readme: contributors,renovate-bot/-,code-factor/- -start -->
+<table>
+	<tbody>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/mateusfg7">
+                    <img src="https://avatars.githubusercontent.com/u/40613276?v=4" width="80;" alt="mateusfg7"/>
+                    <br />
+                    <sub><b>mateusfg7</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/Inverseit">
+                    <img src="https://avatars.githubusercontent.com/u/67548058?v=4" width="80;" alt="Inverseit"/>
+                    <br />
+                    <sub><b>Inverseit</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/kmclara">
+                    <img src="https://avatars.githubusercontent.com/u/88041461?v=4" width="80;" alt="kmclara"/>
+                    <br />
+                    <sub><b>kmclara</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/mcgeerdev">
+                    <img src="https://avatars.githubusercontent.com/u/29040327?v=4" width="80;" alt="mcgeerdev"/>
+                    <br />
+                    <sub><b>mcgeerdev</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/kaikyeduardo">
+                    <img src="https://avatars.githubusercontent.com/u/73050619?v=4" width="80;" alt="kaikyeduardo"/>
+                    <br />
+                    <sub><b>kaikyeduardo</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/dananaimi">
+                    <img src="https://avatars.githubusercontent.com/u/103209903?v=4" width="80;" alt="dananaimi"/>
+                    <br />
+                    <sub><b>dananaimi</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/maiconloure">
+                    <img src="https://avatars.githubusercontent.com/u/59097467?v=4" width="80;" alt="maiconloure"/>
+                    <br />
+                    <sub><b>maiconloure</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/nusshkii">
+                    <img src="https://avatars.githubusercontent.com/u/103167740?v=4" width="80;" alt="nusshkii"/>
+                    <br />
+                    <sub><b>nusshkii</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/Ahaxzh">
+                    <img src="https://avatars.githubusercontent.com/u/3207810?v=4" width="80;" alt="Ahaxzh"/>
+                    <br />
+                    <sub><b>Ahaxzh</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/FronkTP">
+                    <img src="https://avatars.githubusercontent.com/u/96272954?v=4" width="80;" alt="FronkTP"/>
+                    <br />
+                    <sub><b>FronkTP</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/jnaraujo">
+                    <img src="https://avatars.githubusercontent.com/u/20614119?v=4" width="80;" alt="jnaraujo"/>
+                    <br />
+                    <sub><b>jnaraujo</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/abdullaalsulaiti">
+                    <img src="https://avatars.githubusercontent.com/u/105718555?v=4" width="80;" alt="abdullaalsulaiti"/>
+                    <br />
+                    <sub><b>abdullaalsulaiti</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/alanouda2">
+                    <img src="https://avatars.githubusercontent.com/u/122429524?v=4" width="80;" alt="alanouda2"/>
+                    <br />
+                    <sub><b>alanouda2</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/hemanth110702">
+                    <img src="https://avatars.githubusercontent.com/u/89832451?v=4" width="80;" alt="hemanth110702"/>
+                    <br />
+                    <sub><b>hemanth110702</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/hyma1806">
+                    <img src="https://avatars.githubusercontent.com/u/114981418?v=4" width="80;" alt="hyma1806"/>
+                    <br />
+                    <sub><b>hyma1806</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/nav-28">
+                    <img src="https://avatars.githubusercontent.com/u/54973703?v=4" width="80;" alt="nav-28"/>
+                    <br />
+                    <sub><b>nav-28</b></sub>
+                </a>
+            </td>
+		</tr>
+	</tbody>
+</table>
+<!-- readme: contributors,renovate-bot/-,code-factor/- -end -->
+<!-- prettier-ignore-end -->
+
 # ©️ Credits
 
 ## Icons
