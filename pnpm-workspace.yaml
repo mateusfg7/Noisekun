@@ -8,6 +8,8 @@ allowBuilds:
   "@tailwindcss/oxide": true
   esbuild: true
   sharp: true
+  # Only swaps a launcher script for the binary, which works without it.
+  workerd: false
 
 minimumReleaseAgeExclude:
   - lucide-react@1.77.0

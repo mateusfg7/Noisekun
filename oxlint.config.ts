@@ -38,9 +38,18 @@ export default defineConfig({
     // shadcn components are vendored from the registry: update them with
     // `shadcn add --diff` rather than hand-editing them to satisfy lint.
     "packages/ui/src/components/**",
+    "**/routeTree.gen.ts",
   ],
   // Re-declared on the root so dependency analyzers see the plugin packages.
   jsPlugins: [...jsPlugins.jsPlugins, ...shadcn.jsPlugins],
+  overrides: [
+    {
+      files: ["apps/start/**"],
+      // Not a Next.js app: its root route renders the whole document.
+      plugins: ["nextjs"],
+      rules: { "nextjs/no-head-element": "off" },
+    },
+  ],
   // Lets the rules that need type information run, through oxlint-tsgolint.
   options: { typeAware: true },
   // oxlint does not merge `settings` from extended configs.

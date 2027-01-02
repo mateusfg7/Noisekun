@@ -1,0 +1,44 @@
+{
+  "name": "Noisekun",
+  "short_name": "Noisekun",
+  "description": "Listen combinations of ambient sounds for relaxing** or getting more productive on your task!",
+  "theme_color": "#0485B4",
+  "background_color": "#0485B4",
+  "categories": ["sound", "noise", "ambience", "relaxing", "study"],
+  "display": "minimal-ui",
+  "display_override": ["minimal-ui", "standalone"],
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icons/icon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-100x100.png",
+      "sizes": "100x100",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-800x800.png",
+      "sizes": "800x800",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any"
+    }
+  ]
+}
