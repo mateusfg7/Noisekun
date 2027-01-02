@@ -18,6 +18,7 @@ type States = {
 type Actions = {
   saveCombo: (combo: Combo) => void;
   deleteCombo: (id: string) => void;
+  renameCombo: (id: string, name: string) => void;
 };
 
 type ComboStoreProps = States & Actions;
@@ -28,6 +29,13 @@ export const useComboStore = create<ComboStoreProps>()(
       combos: [],
       deleteCombo(id) {
         const combos = get().combos.filter((combo) => combo.id !== id);
+        set({ combos });
+      },
+      renameCombo(id, name) {
+        const combos = get().combos.map((combo) =>
+          combo.id === id ? { ...combo, name } : combo
+        );
+
         set({ combos });
       },
       saveCombo(combo) {
