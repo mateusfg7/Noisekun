@@ -1,0 +1,33 @@
+name: Contributors
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: contributors
+
+jobs:
+  readme:
+    name: Update README
+    # Forks would rewrite their own README.
+    if: github.repository == 'mateusfg7/Noisekun'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Pinned to a commit, as it can push to main. It reads and commits the
+      # README through the API, so there's no checkout.
+      - name: Update contributors list
+        uses: akhilmhdh/contributors-readme-action@83ea0b4f1ac928fbfe88b9e8460a932a528eb79f # v2.3.11
+        with:
+          # `main` is protected but takes direct pushes. Without this, each run
+          # opens another pull request until one is merged.
+          auto_detect_branch_protection: false
+          columns_per_row: 6
+          commit_message: "docs(readme): update contributors"
+          image_size: 80
+          use_username: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
