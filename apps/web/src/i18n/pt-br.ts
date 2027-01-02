@@ -4,6 +4,7 @@ export const ptBR: Messages = {
   actions: {
     clear: "limpar",
     clearTitle: "Desligar todos os sons ativos",
+    cleared: "Sons desligados",
     controls: "Controles de som",
     mute: "mudo",
     random: "aleatório",
@@ -12,6 +13,7 @@ export const ptBR: Messages = {
     saved: "Salvo",
     share: "enviar",
     shareTitle: "Compartilhar combo atual",
+    undo: "Desfazer",
   },
   app: {
     description:

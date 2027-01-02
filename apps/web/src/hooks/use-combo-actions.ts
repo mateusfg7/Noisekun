@@ -1,14 +1,18 @@
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
-import { stopSounds } from "~/lib/play-combo";
+import { clearSounds } from "~/lib/clear-sounds";
 import { useComboStore } from "~/stores/combo-store";
-import { usePlaylistStore } from "~/stores/playlist-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useThemeStore } from "~/stores/theme-store";
 import { randomString } from "~/utils/random-string";
 
 import { useMessages } from "./use-locale";
+
+const UNDO_CLEAR_MS = 8000;
+
+/** The last undo message, so clearing again replaces it. */
+let undoToastId: number | string | undefined;
 
 /** Save, share and clear the sounds that are on. */
 export function useComboActions() {
@@ -17,7 +21,6 @@ export function useComboActions() {
 
   const sounds = useSoundsStateStore((state) => state.sounds);
   const theme = useThemeStore((state) => state.theme);
-  const leavePlaylist = usePlaylistStore((state) => state.leave);
   const saveCombo = useComboStore((state) => state.saveCombo);
 
   const activeSounds = sounds.filter((sound) => sound.active);
@@ -38,8 +41,16 @@ export function useComboActions() {
   }
 
   function clear() {
-    leavePlaylist();
-    stopSounds();
+    const undo = clearSounds();
+
+    if (undoToastId !== undefined) {
+      toast.dismiss(undoToastId);
+    }
+
+    undoToastId = toast(messages.actions.cleared, {
+      action: { label: messages.actions.undo, onClick: undo },
+      duration: UNDO_CLEAR_MS,
+    });
   }
 
   return { hasActiveSounds: activeSounds.length > 0, clear, save, share };
