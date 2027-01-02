@@ -3,6 +3,7 @@ export const en = {
   actions: {
     clear: "clear",
     clearTitle: "Clear all active sounds",
+    cleared: "Sounds cleared",
     controls: "Sound controls",
     mute: "mute",
     random: "random",
@@ -11,6 +12,7 @@ export const en = {
     saved: "Saved",
     share: "share",
     shareTitle: "Share current combo",
+    undo: "Undo",
   },
   app: {
     description:
