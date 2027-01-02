@@ -16,6 +16,7 @@ import { ListMusicIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
 import { useIsClient } from "~/hooks/use-is-client";
+import { useMessages } from "~/hooks/use-locale";
 import { useComboStore } from "~/stores/combo-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useThemeStore } from "~/stores/theme-store";
@@ -24,6 +25,7 @@ import { ComboDrawer } from "./combo-drawer";
 
 export function ComboList() {
   const isPhone = useIsPhone();
+  const messages = useMessages();
 
   const setTheme = useThemeStore((set) => set.setTheme);
   const sounds = useSoundsStateStore((state) => state.sounds);
@@ -107,7 +109,7 @@ export function ComboList() {
           <Button
             data-umami-event="Open combo list"
             size="icon-pill"
-            title="Toggle combo list"
+            title={messages.combos.toggle}
             variant="ghost"
           />
         }
@@ -120,7 +122,7 @@ export function ComboList() {
         data-testid="combo-list-modal"
       >
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Combos</DropdownMenuLabel>
+          <DropdownMenuLabel>{messages.combos.title}</DropdownMenuLabel>
           {combos.map((combo) => (
             <DropdownMenuItem
               data-umami-event="Select combo"
@@ -137,7 +139,7 @@ export function ComboList() {
         <DropdownMenuSub>
           <DropdownMenuSubTrigger>
             <Trash2Icon />
-            Delete combo
+            {messages.combos.deleteMenu}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent className="w-52">
             <DropdownMenuGroup>

@@ -3,6 +3,7 @@ import { PauseIcon, PlayIcon, RotateCwIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { useIsClient } from "~/hooks/use-is-client";
+import { useMessages } from "~/hooks/use-locale";
 import { PomodoroStatus, usePomodoroStore } from "~/stores/pomodoro-store";
 import { padZero } from "~/utils/pad-zero";
 
@@ -24,6 +25,8 @@ const getRemainderSeconds = (totalSeconds: number) =>
   padZero(totalSeconds % 60);
 
 export function Pomodoro() {
+  const messages = useMessages();
+
   const setPomodoroStatus = usePomodoroStore(
     (state) => state.setPomodoroStatus
   );
@@ -153,7 +156,7 @@ export function Pomodoro() {
         data-umami-event="Reset pomodoro timer"
         disabled={isLoadingStorage}
         onClick={resetTimer}
-        title="Reset Pomodoro timer"
+        title={messages.pomodoro.resetTimer}
         size="icon-pill"
         variant="secondary"
       >
@@ -175,7 +178,7 @@ export function Pomodoro() {
         data-umami-event="Play/pause pomodoro timer"
         disabled={isLoadingStorage}
         onClick={handleToggle}
-        title="Toggle Pomodoro timer"
+        title={messages.pomodoro.toggleTimer}
         size="icon-pill"
         variant="secondary"
       >

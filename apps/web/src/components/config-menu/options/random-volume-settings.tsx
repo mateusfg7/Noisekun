@@ -8,6 +8,8 @@ import {
 import { Input } from "@noisekun/ui/components/input";
 import { cn } from "@noisekun/ui/lib/utils";
 
+import { useMessages } from "~/hooks/use-locale";
+
 type Option = {
   value: number;
   set: (newValue: number) => void;
@@ -64,25 +66,33 @@ export function RandomVolumeSettings({
   updateSteps,
   updateTransitionTime,
 }: Props) {
+  const messages = useMessages();
+
   return (
     <FieldSet>
-      <FieldLegend variant="label">Random volume</FieldLegend>
+      <FieldLegend variant="label">
+        {messages.settings.randomVolume}
+      </FieldLegend>
       <FieldGroup>
         <Setting
           id="interval"
-          label="Update interval"
+          label={messages.settings.updateInterval}
           option={updateInterval}
           scale={1000}
           unit="/s"
         />
         <Setting
           id="transition-time"
-          label="Transition time"
+          label={messages.settings.transitionTime}
           option={updateTransitionTime}
           scale={1000}
           unit="/s"
         />
-        <Setting id="steps" label="Update steps" option={updateSteps} />
+        <Setting
+          id="steps"
+          label={messages.settings.updateSteps}
+          option={updateSteps}
+        />
       </FieldGroup>
     </FieldSet>
   );

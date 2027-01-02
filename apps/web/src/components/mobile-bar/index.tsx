@@ -3,6 +3,7 @@ import { EraserIcon, Share2Icon, ZapIcon } from "lucide-react";
 
 import { VolumeLevelIcon } from "~/components/ui/volume-level-icon";
 import { useComboActions } from "~/hooks/use-combo-actions";
+import { useMessages } from "~/hooks/use-locale";
 import { useGlobalVolumeStore } from "~/stores/global-volume-store";
 import { useGlobalRandomModeStore } from "~/stores/random-mode-store";
 
@@ -14,6 +15,7 @@ import { SaveComboModal } from "./save-combo-modal";
  */
 export function MobileBar() {
   const { clear, hasActiveSounds, share } = useComboActions();
+  const messages = useMessages();
 
   const globalVolume = useGlobalVolumeStore((state) => state.globalVolume);
   const toggleMuted = useGlobalVolumeStore((state) => state.toggleMuted);
@@ -29,7 +31,7 @@ export function MobileBar() {
   return (
     <div className="xs:px-5 pb-safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md px-3 sm:hidden">
       <fieldset
-        aria-label="Sound controls"
+        aria-label={messages.actions.controls}
         className="border-foreground/10 bg-foreground/10 pointer-events-auto flex rounded-3xl border p-1 shadow-md shadow-black/5 backdrop-blur-lg"
       >
         <Button
@@ -40,7 +42,7 @@ export function MobileBar() {
           variant="ghost"
         >
           <VolumeLevelIcon volume={globalVolume} />
-          mute
+          {messages.actions.mute}
         </Button>
         <Button
           aria-pressed={randomMode}
@@ -52,7 +54,7 @@ export function MobileBar() {
           variant="ghost"
         >
           <ZapIcon />
-          random
+          {messages.actions.random}
         </Button>
         <SaveComboModal />
         <Button
@@ -65,7 +67,7 @@ export function MobileBar() {
           variant="ghost"
         >
           <Share2Icon />
-          share
+          {messages.actions.share}
         </Button>
         <Button
           data-umami-event="Clear Button"
@@ -75,7 +77,7 @@ export function MobileBar() {
           variant="ghost"
         >
           <EraserIcon />
-          clear
+          {messages.actions.clear}
         </Button>
       </fieldset>
     </div>

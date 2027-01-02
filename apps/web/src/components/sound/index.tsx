@@ -4,7 +4,9 @@ import { useDeepCompareEffect, useMount } from "react-use";
 
 import type { Sound } from "~/data/sounds";
 import { useFadedPlayback } from "~/hooks/use-faded-playback";
+import { useMessages } from "~/hooks/use-locale";
 import { useQueryState } from "~/hooks/use-query-state";
+import { en } from "~/i18n/en";
 import { playIcon } from "~/lib/play-icon";
 import { useGlobalVolumeStore } from "~/stores/global-volume-store";
 import { PomodoroStatus, usePomodoroStore } from "~/stores/pomodoro-store";
@@ -19,6 +21,9 @@ type SoundButtonProps = {
 };
 
 export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
+  const messages = useMessages();
+  const title = messages.sounds[sound.id];
+
   const globalVolume = useGlobalVolumeStore((state) => state.globalVolume);
   const pomodoroStatus = usePomodoroStore((state) => state.pomodoroStatus);
   const soundsStore = useSoundsStateStore((state) => state.sounds);
@@ -57,7 +62,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
   useMount(() => {
     const soundState = getSoundState(sound.id);
 
-    let initialState = {
+    let initialState: SoundState = {
       active: false,
       id: sound.id,
       loaded: false,
@@ -146,7 +151,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
 
   return (
     // oxlint-disable-next-line github/a11y-no-title-attribute -- the tooltip names the icon on hover; the button has its own aria-label
-    <div className="flex w-24 flex-col items-center" title={sound.title}>
+    <div className="flex w-24 flex-col items-center" title={title}>
       <audio
         crossOrigin="anonymous"
         loop
@@ -168,12 +173,13 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         <track kind="captions" />
       </audio>
       <button
-        aria-label={sound.title}
+        aria-label={title}
         aria-pressed={isActive}
         className="text-foreground/70 data-[loaded='false']:animate-loading data-[loaded='true']:animate-loaded active:bg-foreground/10 data-[active='true']:bg-foreground/10 data-[active='true']:text-foreground data-[active='true']:ring-foreground/25 data-[loaded='true']:md:hover:bg-foreground/5 data-[loaded='true']:md:hover:text-foreground focus-visible:ring-foreground transition-tile flex aspect-square w-full cursor-wait items-center justify-center overflow-hidden rounded-md ring-1 ring-transparent outline-none focus-visible:ring-2 data-[loaded='true']:cursor-pointer motion-safe:enabled:active:scale-97"
         data-active={isActive}
         data-loaded={localSoundState.loaded}
-        data-umami-event={sound.title}
+        // Events keep the English name, so languages are counted together.
+        data-umami-event={en.sounds[sound.id]}
         disabled={!localSoundState.loaded}
         onClick={(event) => {
           // Touch has no hover, so the icon plays when a tap turns it on.
@@ -205,7 +211,7 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
         }}
         isActive={isActive}
         soundId={sound.id}
-        soundName={sound.title}
+        soundName={title}
       />
     </div>
   );

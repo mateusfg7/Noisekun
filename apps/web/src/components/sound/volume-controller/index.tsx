@@ -2,6 +2,8 @@ import type React from "react";
 
 import { VolumeControllerSlider } from "~/components/ui/volume-controller-slider";
 import { useIsClient } from "~/hooks/use-is-client";
+import { useLocale, useMessages } from "~/hooks/use-locale";
+import { formatPercent } from "~/i18n";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 
 export type IVolumeController = {
@@ -17,6 +19,9 @@ export const VolumeController: React.FC<IVolumeController> = ({
   soundId,
   handleSoundVolume,
 }) => {
+  const locale = useLocale();
+  const messages = useMessages();
+
   const storedVolume = useSoundsStateStore(
     (state) => state.sounds.find((sound) => sound.id === soundId)?.volume
   );
@@ -41,11 +46,14 @@ export const VolumeController: React.FC<IVolumeController> = ({
       <VolumeControllerSlider
         handleVolume={handleVolume}
         id={`${soundId}-volume-controller`}
-        label={`${soundName} volume`}
+        label={messages.volume.sound(soundName)}
         maxValue={1000}
         minValue={20}
         rangeValue={rangeValue}
-        title={`${soundName} volume in ${(rangeValue / 10).toFixed(1)}%`}
+        title={messages.volume.soundLevel(
+          soundName,
+          formatPercent(locale, rangeValue / 1000)
+        )}
       />
     </div>
   );

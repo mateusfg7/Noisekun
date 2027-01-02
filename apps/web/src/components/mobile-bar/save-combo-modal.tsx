@@ -15,9 +15,11 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { useComboActions } from "~/hooks/use-combo-actions";
+import { useMessages } from "~/hooks/use-locale";
 
 export function SaveComboModal() {
   const { hasActiveSounds, save } = useComboActions();
+  const messages = useMessages();
 
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
@@ -38,7 +40,7 @@ export function SaveComboModal() {
         render={<Button size="bar" variant="ghost" />}
       >
         <BookmarkPlusIcon />
-        save
+        {messages.actions.save}
       </ModalTrigger>
       <ModalContent>
         <form
@@ -52,29 +54,31 @@ export function SaveComboModal() {
 
             save(name);
             setIsOpen(false);
-            toast.success("Combo saved");
+            toast.success(messages.combos.saved);
           }}
         >
           <ModalHeader>
-            <ModalTitle>Save combo</ModalTitle>
+            <ModalTitle>{messages.combos.save}</ModalTitle>
           </ModalHeader>
           <ModalBody>
             <Input
-              aria-label="Combo name"
+              aria-label={messages.combos.name}
               autoFocus
               className="h-11"
               enterKeyHint="done"
               onChange={(event) => {
                 setName(event.target.value);
               }}
-              placeholder="combo name..."
+              placeholder={messages.combos.namePlaceholder}
               value={name}
             />
           </ModalBody>
           <ModalFooter>
-            <ModalClose render={<Button variant="ghost" />}>Cancel</ModalClose>
+            <ModalClose render={<Button variant="ghost" />}>
+              {messages.common.cancel}
+            </ModalClose>
             <Button disabled={!name} type="submit">
-              Save
+              {messages.common.save}
             </Button>
           </ModalFooter>
         </form>

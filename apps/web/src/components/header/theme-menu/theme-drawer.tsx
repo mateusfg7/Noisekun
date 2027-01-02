@@ -11,6 +11,8 @@ import { cn } from "@noisekun/ui/lib/utils";
 import { PaintbrushIcon } from "lucide-react";
 import { useState } from "react";
 
+import { useMessages } from "~/hooks/use-locale";
+import { en } from "~/i18n/en";
 import type { Theme } from "~/stores/theme-store";
 
 import { themeList } from "./theme-list";
@@ -22,6 +24,7 @@ type Props = {
 
 /** The phone version of the theme menu: every theme fits without scrolling. */
 export function ThemeDrawer({ currentTheme, onSelect }: Props) {
+  const messages = useMessages();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -31,7 +34,7 @@ export function ThemeDrawer({ currentTheme, onSelect }: Props) {
           <Button
             data-umami-event="Open theme menu"
             size="icon-pill"
-            title="Toggle theme menu"
+            title={messages.themes.toggle}
             variant="ghost"
           />
         }
@@ -40,7 +43,7 @@ export function ThemeDrawer({ currentTheme, onSelect }: Props) {
       </ModalTrigger>
       <ModalContent>
         <ModalHeader>
-          <ModalTitle>Theme</ModalTitle>
+          <ModalTitle>{messages.themes.title}</ModalTitle>
         </ModalHeader>
         <ModalBody>
           {/* Three plain colors in the first row, then the scenes in pairs. */}
@@ -52,7 +55,7 @@ export function ThemeDrawer({ currentTheme, onSelect }: Props) {
                   "focus-visible:ring-foreground col-span-3 flex h-24 items-center justify-center rounded-lg border-2 border-transparent bg-cover bg-center bg-origin-border text-base font-bold shadow-md transition outline-none focus-visible:ring-2 active:scale-97 aria-pressed:border-current nth-[-n+3]:col-span-2 nth-[-n+3]:h-16",
                   theme.preview
                 )}
-                data-umami-event={`Select ${theme.title} Theme`}
+                data-umami-event={`Select ${en.themes[theme.id]} Theme`}
                 key={theme.id}
                 onClick={() => {
                   onSelect(theme.id);
@@ -60,7 +63,7 @@ export function ThemeDrawer({ currentTheme, onSelect }: Props) {
                 }}
                 type="button"
               >
-                {theme.title}
+                {messages.themes[theme.id]}
               </button>
             ))}
           </div>

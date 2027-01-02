@@ -21,11 +21,9 @@ import {
 } from "@noisekun/ui/components/modal";
 import { useIsPhone } from "@noisekun/ui/hooks/use-is-phone";
 
+import { useMessages } from "~/hooks/use-locale";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useUserInteractionStore } from "~/stores/user-interaction-store";
-
-const TITLE = "New combo detected!";
-const DESCRIPTION = "This link comes with a sound combo. Play it?";
 
 /**
  * Browsers block autoplay until the user interacts with the page, so a shared
@@ -33,6 +31,7 @@ const DESCRIPTION = "This link comes with a sound combo. Play it?";
  */
 export function InteractionModal() {
   const isPhone = useIsPhone();
+  const messages = useMessages();
 
   const bulkSoundUpdate = useSoundsStateStore((state) => state.bulkUpdate);
   const soundStates = useSoundsStateStore((state) => state.sounds);
@@ -69,8 +68,10 @@ export function InteractionModal() {
       >
         <ModalContent>
           <ModalHeader>
-            <ModalTitle>{TITLE}</ModalTitle>
-            <ModalDescription>{DESCRIPTION}</ModalDescription>
+            <ModalTitle>{messages.sharedCombo.title}</ModalTitle>
+            <ModalDescription>
+              {messages.sharedCombo.description}
+            </ModalDescription>
           </ModalHeader>
           <ModalFooter>
             <Button
@@ -78,10 +79,10 @@ export function InteractionModal() {
               onClick={cancel}
               variant="outline"
             >
-              Cancel
+              {messages.common.cancel}
             </Button>
             <Button data-umami-event="Play combo" onClick={play}>
-              Play
+              {messages.sharedCombo.play}
             </Button>
           </ModalFooter>
         </ModalContent>
@@ -93,15 +94,17 @@ export function InteractionModal() {
     <AlertDialog onOpenChange={handleOpenChange} open={!userHasInteracted}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>{TITLE}</AlertDialogTitle>
-          <AlertDialogDescription>{DESCRIPTION}</AlertDialogDescription>
+          <AlertDialogTitle>{messages.sharedCombo.title}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {messages.sharedCombo.description}
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel data-umami-event="Cancel combo">
-            Cancel
+            {messages.common.cancel}
           </AlertDialogCancel>
           <AlertDialogAction data-umami-event="Play combo" onClick={play}>
-            Play
+            {messages.sharedCombo.play}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

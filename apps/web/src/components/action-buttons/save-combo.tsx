@@ -4,11 +4,13 @@ import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 
 import { useComboActions } from "~/hooks/use-combo-actions";
+import { useMessages } from "~/hooks/use-locale";
 
 const SUCCESS_FEEDBACK_MS = 2000;
 
 export function SaveCombo() {
   const { hasActiveSounds, save } = useComboActions();
+  const messages = useMessages();
 
   const [comboName, setComboName] = useState("");
   const [showSuccess, setShowSuccess] = useState(false);
@@ -53,7 +55,7 @@ export function SaveCombo() {
       {showInput ? (
         <div className="animate-in fill-mode-backwards fade-in-0 zoom-in-95 motion-reduce:zoom-in-100 origin-right duration-200 ease-out">
           <Input
-            aria-label="Combo name"
+            aria-label={messages.combos.name}
             autoFocus
             className="w-36"
             data-testid="combo-name-input"
@@ -61,7 +63,7 @@ export function SaveCombo() {
             onChange={(event) => {
               setComboName(event.target.value);
             }}
-            placeholder="combo name..."
+            placeholder={messages.combos.namePlaceholder}
             value={comboName}
           />
         </div>
@@ -69,18 +71,18 @@ export function SaveCombo() {
       <Button
         disabled={disabled}
         size="pill"
-        title="Save current combo"
+        title={messages.actions.saveTitle}
         type="submit"
         variant="secondary"
       >
-        <span className="inline-flex w-9 justify-center">
+        <span className="inline-flex min-w-9 justify-center">
           {showSuccess ? (
             <CheckIcon
-              aria-label="Saved"
+              aria-label={messages.actions.saved}
               className="animate-in fill-mode-backwards fade-in-0 zoom-in-95 motion-reduce:zoom-in-100 duration-200 ease-out"
             />
           ) : (
-            "save"
+            messages.actions.save
           )}
         </span>
       </Button>
