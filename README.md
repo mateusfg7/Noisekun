@@ -4,49 +4,74 @@
 
 _Listen to combinations of ambient sounds to **relax** or become more **productive** on your task!_
 
-<img src=".github/assets/screenshots.png">
+[**Open Noisekun**](https://noisekun.com) · [Report a bug](https://github.com/mateusfg7/Noisekun/issues/new?template=bug_report.yml) · [Request a sound](https://github.com/mateusfg7/Noisekun/issues/new?template=sound_request.yml)
+
+[![Website status](https://img.shields.io/website?style=flat-square&url=https%3A%2F%2Fnoisekun.com)](https://noisekun.com) [![CI status](https://img.shields.io/github/actions/workflow/status/mateusfg7/Noisekun/ci.yml?branch=main&style=flat-square&label=ci)](https://github.com/mateusfg7/Noisekun/actions/workflows/ci.yml) [![Last commit](https://img.shields.io/github/last-commit/mateusfg7/Noisekun?style=flat-square)](https://github.com/mateusfg7/Noisekun/commits/main) [![MIT license](https://img.shields.io/github/license/mateusfg7/Noisekun?style=flat-square)](LICENSE)
+
+<img src=".github/assets/screenshots.png" alt="Noisekun on a desktop and on a phone, playing rain, storm, drops, and coffee shop sounds">
 
 </div>
-
-<br/>
-
-<br/>
-<br/>
-<br/>
-
-<div align="center">
-
-![](https://img.shields.io/website?style=flat-square&url=https%3A%2F%2Fnoisekun.com)![](https://img.shields.io/github/last-commit/mateusfg7/noisekun?style=flat-square)[![codecov](https://codecov.io/gh/mateusfg7/Noisekun/graph/badge.svg?token=539NH3C3W2)](https://codecov.io/gh/mateusfg7/Noisekun)
-
-![](.github/assets/pagespeed-metrics.svg)
-
-</div>
-
-<br/>
-<br/>
 
 # ✨ Features
 
-- 23 ambient sounds
-- Control the volume for each sound individually
-- Control global sound
-- Enhance the look with 7 themes; the theme changes according to the combination of sounds
-- Pomodoro timer
-- Save sound combos
-- Playlist of combos, with a timer for each, loop, and shuffle
-- Share sound combo with theme
-- Browser persistent config (Pomodoro timer, volume, theme, and combos)
+- **23 ambient sounds**, each with its own volume, plus a global volume
+- **Random mode** that slowly changes the volume of the sounds that are playing
+- **Combos**: save a mix of sounds together with its theme
+- **Playlist** of combos, with a timer for each, loop, and shuffle
+- **Share** a combo and its theme with a link
+- **Pomodoro timer**
+- **7 themes**, four of them with animated scenes
+- **Works offline** and can be installed as an app
+- **English and Brazilian Portuguese**
+- Your combos, playlist, theme, sound volumes, and Pomodoro time are saved in the browser
 
 Check the [**issue list**](https://github.com/mateusfg7/Noisekun/issues?q=is%3Aissue+is%3Aopen+label%3Afeat) for more planned features!
 
+## Themes
+
+<img src=".github/assets/themes.webp" alt="The Room, Camping Fire, Train, and Waterfall themes">
+
+## Playlist
+
+<img src=".github/assets/playlist.webp" alt="A playlist with three combos, each with its own time in minutes">
+
+# 🛠️ Development
+
+Noisekun is a [Next.js](https://nextjs.org) app in a [Turborepo](https://turborepo.com) monorepo. You need Node.js 24.15 or newer and [pnpm](https://pnpm.io). With [mise](https://mise.jdx.dev), `mise install` sets up both.
+
+```sh
+git clone https://github.com/mateusfg7/Noisekun.git
+cd Noisekun
+pnpm install
+pnpm dev
+```
+
+Then open <http://localhost:3000>. The sounds come from the Noisekun CDN, so there are no audio files to set up.
+
+| Command          | What it does                  |
+| ---------------- | ----------------------------- |
+| `pnpm dev`       | Starts the development server |
+| `pnpm build`     | Builds for production         |
+| `pnpm start`     | Serves the production build   |
+| `pnpm check`     | Checks linting and formatting |
+| `pnpm fix`       | Fixes linting and formatting  |
+| `pnpm typecheck` | Checks the types              |
+
+| Path | What is there |
+| --- | --- |
+| [`apps/web`](apps/web) | The app |
+| [`apps/web/src/data/sounds`](apps/web/src/data/sounds) | The list of sounds and their icons |
+| [`apps/web/src/i18n`](apps/web/src/i18n) | The translations |
+| [`packages/ui`](packages/ui) | Shared components and the theme styles |
+| [`.github/assets/sounds`](.github/assets/sounds) | Copies of the audio files on the CDN |
+
 # 🔧 Contributing
 
-Thanks for your interest in contributing to Noisekun! Please take a moment to review the [CONTRIBUTING.md](https://github.com/mateusfg7/Noisekun/blob/main/CONTRIBUTING.md) guideline **before submitting a pull request**. You will find all the information about the project structure, files, how to set up a project, and good practices for submitting a pull request.
+Thanks for your interest in contributing to Noisekun!
 
-<br/>
-<br/>
-<br/>
-<br/>
+- For a new feature or sound, [open an issue](https://github.com/mateusfg7/Noisekun/issues/new/choose) before you start, so we can discuss it first.
+- Create a branch from `main` and open a draft pull request early, so others know what you are working on.
+- Run `pnpm check` and `pnpm typecheck` before you ask for a review.
 
 # ©️ Credits
 
