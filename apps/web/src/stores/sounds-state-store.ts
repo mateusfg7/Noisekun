@@ -8,14 +8,22 @@ export type SoundState = {
   loaded: boolean;
 };
 
+/** A slow fade between two sets of sounds. Each one is a new object. */
+export type Crossfade = {
+  durationMs: number;
+};
+
 type States = {
+  /** The fade asked for by the last bulk update, if any. */
+  crossfade: Crossfade | null;
   sounds: SoundState[];
 };
 
 type Actions = {
   getSound: (id: string) => undefined | SoundState;
   setSound: (newState: SoundState) => void;
-  bulkUpdate: (soundsStates: SoundState[]) => void;
+  /** With `crossfadeMs`, the sounds blend into the new state over that time. */
+  bulkUpdate: (soundsStates: SoundState[], crossfadeMs?: number) => void;
 };
 
 export type SoundsStateStoreProps = States & Actions;
@@ -23,9 +31,14 @@ export type SoundsStateStoreProps = States & Actions;
 export const useSoundsStateStore = create<SoundsStateStoreProps>()(
   persist(
     (set, get) => ({
-      bulkUpdate(newStates) {
-        set({ sounds: newStates });
+      bulkUpdate(newStates, crossfadeMs) {
+        set({
+          crossfade:
+            crossfadeMs === undefined ? null : { durationMs: crossfadeMs },
+          sounds: newStates,
+        });
       },
+      crossfade: null,
       getSound(id) {
         return get().sounds.find((sound) => sound.id === id);
       },
@@ -35,6 +48,6 @@ export const useSoundsStateStore = create<SoundsStateStoreProps>()(
       },
       sounds: [],
     }),
-    { name: "sounds-store" }
+    { name: "sounds-store", partialize: ({ sounds }) => ({ sounds }) }
   )
 );

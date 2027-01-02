@@ -50,7 +50,10 @@ export const SoundButton: React.FC<SoundButtonProps> = ({ sound }) => {
     state.sounds.find((item) => item.id === sound.id)
   );
 
+  const crossfade = useSoundsStateStore((state) => state.crossfade);
+
   useFadedPlayback(soundRef, {
+    crossfade,
     // Mute active sounds while the pomodoro is paused.
     muted: pomodoroStatus === PomodoroStatus.stopped,
     shouldPlay: userHasInteracted && Boolean(storedSound?.active),
