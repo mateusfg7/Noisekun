@@ -17,7 +17,6 @@ export default defineConfig({
     buildServiceWorker(),
   ],
   resolve: { tsconfigPaths: true },
-  // `apps/web` uses 3000.
-  server: { port: 3001 },
-  preview: { port: 3001 },
+  server: { port: 3000 },
+  preview: { port: 3000 },
 });
