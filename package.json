@@ -25,7 +25,7 @@
     "oxlint-plugin-react-doctor": "0.9.23",
     "oxlint-tsgolint": "7.1.2000",
     "turbo": "2.11.17",
-    "ultracite": "8.4.2"
+    "ultracite": "8.4.3"
   },
   "engines": {
     "node": ">=24"
