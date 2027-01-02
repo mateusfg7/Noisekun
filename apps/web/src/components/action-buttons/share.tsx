@@ -1,9 +1,11 @@
 import { Button } from "@noisekun/ui/components/button";
 
 import { useComboActions } from "~/hooks/use-combo-actions";
+import { useMessages } from "~/hooks/use-locale";
 
 export function Share() {
   const { hasActiveSounds, share } = useComboActions();
+  const messages = useMessages();
 
   return (
     <Button
@@ -13,10 +15,10 @@ export function Share() {
         void share();
       }}
       size="pill"
-      title="Share current combo"
+      title={messages.actions.shareTitle}
       variant="secondary"
     >
-      share
+      {messages.actions.share}
     </Button>
   );
 }

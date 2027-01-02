@@ -1,4 +1,5 @@
 import { Button } from "@noisekun/ui/components/button";
+import { FieldGroup } from "@noisekun/ui/components/field";
 import {
   Modal,
   ModalBody,
@@ -12,8 +13,12 @@ import { SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { useLocale, useMessages } from "~/hooks/use-locale";
+import type { Locale } from "~/i18n";
+import { useLocaleStore } from "~/stores/locale-store";
 import { useGlobalRandomModeStore } from "~/stores/random-mode-store";
 
+import { LanguageSetting } from "./options/language-setting";
 import { RandomVolumeSettings } from "./options/random-volume-settings";
 
 type Action = {
@@ -23,6 +28,13 @@ type Action = {
 };
 
 export function ConfigMenu() {
+  const messages = useMessages();
+  const locale = useLocale();
+  const setLocale = useLocaleStore((state) => state.setLocale);
+
+  // `null` until another language is picked in the open menu.
+  const [newLocale, setNewLocale] = useState<Locale | null>(null);
+
   const [isOpen, setIsOpen] = useState(false);
 
   const randomModeStore = useGlobalRandomModeStore();
@@ -49,17 +61,17 @@ export function ConfigMenu() {
 
       if (transitionTimeInMs < MIN_TRANSITION_TIME) {
         return {
-          error: `Transition time cannot be lesser than ${
+          error: messages.settings.transitionTooShort(
             MIN_TRANSITION_TIME / 1000
-          } seconds`,
+          ),
         };
       }
 
       if (transitionTimeInMs > MAX_TRANSITION_TIME) {
         return {
-          error: `Transition time cannot be greater than ${
+          error: messages.settings.transitionTooLong(
             MAX_TRANSITION_TIME / 1000
-          } seconds (i.e. update interval - 1 second)`,
+          ),
         };
       }
 
@@ -83,17 +95,13 @@ export function ConfigMenu() {
 
       if (updateIntervalInMs < MIN_INTERVAL) {
         return {
-          error: `Update interval cannot be lesser than ${
-            MIN_INTERVAL / 1000
-          } seconds`,
+          error: messages.settings.intervalTooShort(MIN_INTERVAL / 1000),
         };
       }
 
       if (updateIntervalInMs > MAX_INTERVAL) {
         return {
-          error: `Update interval cannot be greater than ${
-            MAX_INTERVAL / 1000
-          } seconds`,
+          error: messages.settings.intervalTooLong(MAX_INTERVAL / 1000),
         };
       }
 
@@ -116,7 +124,23 @@ export function ConfigMenu() {
     wasChanged: () => updateSteps !== randomModeStore.updateSteps,
   };
 
+  const language: Action = {
+    reset: () => {
+      setNewLocale(null);
+    },
+    save: () => {
+      if (newLocale !== null) {
+        setLocale(newLocale);
+        setNewLocale(null);
+      }
+
+      return {};
+    },
+    wasChanged: () => newLocale !== null && newLocale !== locale,
+  };
+
   const actionList: Action[] = [
+    language,
     randomModeUpdateInterval,
     randomModeUpdateSteps,
     randomModeTransitionTime,
@@ -162,7 +186,7 @@ export function ConfigMenu() {
           <Button
             data-umami-event="Open config menu"
             size="icon-pill"
-            title="Open config menu"
+            title={messages.settings.open}
             variant="ghost"
           />
         }
@@ -171,26 +195,33 @@ export function ConfigMenu() {
       </ModalTrigger>
       <ModalContent>
         <ModalHeader>
-          <ModalTitle>Settings</ModalTitle>
+          <ModalTitle>{messages.settings.title}</ModalTitle>
         </ModalHeader>
         <ModalBody>
-          <RandomVolumeSettings
-            updateInterval={{
-              set: setUpdateInterval,
-              value: updateInterval,
-              wasChanged: randomModeUpdateInterval.wasChanged(),
-            }}
-            updateSteps={{
-              set: setUpdateSteps,
-              value: updateSteps,
-              wasChanged: randomModeUpdateSteps.wasChanged(),
-            }}
-            updateTransitionTime={{
-              set: setTransitionTime,
-              value: transitionTime,
-              wasChanged: randomModeTransitionTime.wasChanged(),
-            }}
-          />
+          <FieldGroup>
+            <LanguageSetting
+              onChange={setNewLocale}
+              value={newLocale ?? locale}
+              wasChanged={language.wasChanged()}
+            />
+            <RandomVolumeSettings
+              updateInterval={{
+                set: setUpdateInterval,
+                value: updateInterval,
+                wasChanged: randomModeUpdateInterval.wasChanged(),
+              }}
+              updateSteps={{
+                set: setUpdateSteps,
+                value: updateSteps,
+                wasChanged: randomModeUpdateSteps.wasChanged(),
+              }}
+              updateTransitionTime={{
+                set: setTransitionTime,
+                value: transitionTime,
+                wasChanged: randomModeTransitionTime.wasChanged(),
+              }}
+            />
+          </FieldGroup>
         </ModalBody>
         <ModalFooter>
           <Button
@@ -198,10 +229,10 @@ export function ConfigMenu() {
             onClick={handleCancel}
             variant="ghost"
           >
-            Cancel
+            {messages.common.cancel}
           </Button>
           <Button data-umami-event="Save config" onClick={handleSave}>
-            Save
+            {messages.common.save}
           </Button>
         </ModalFooter>
       </ModalContent>

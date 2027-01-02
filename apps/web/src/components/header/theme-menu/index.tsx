@@ -11,7 +11,9 @@ import { cn } from "@noisekun/ui/lib/utils";
 import { PaintbrushIcon } from "lucide-react";
 import { useMount } from "react-use";
 
+import { useMessages } from "~/hooks/use-locale";
 import { useQueryState } from "~/hooks/use-query-state";
+import { en } from "~/i18n/en";
 import { useThemeStore } from "~/stores/theme-store";
 import type { Theme } from "~/stores/theme-store";
 
@@ -23,6 +25,7 @@ const isTheme = (value: string | null): value is Theme =>
 
 export function ThemeMenu() {
   const isPhone = useIsPhone();
+  const messages = useMessages();
 
   const setTheme = useThemeStore((set) => set.setTheme);
   const restoreTheme = useThemeStore((set) => set.restoreTheme);
@@ -62,7 +65,7 @@ export function ThemeMenu() {
           <Button
             data-umami-event="Open theme menu"
             size="icon-pill"
-            title="Toggle theme menu"
+            title={messages.themes.toggle}
             variant="ghost"
           />
         }
@@ -79,7 +82,7 @@ export function ThemeMenu() {
             <DropdownMenuItem
               aria-current={currentTheme === theme.id}
               className="group/theme"
-              data-umami-event={`Select ${theme.title} Theme`}
+              data-umami-event={`Select ${en.themes[theme.id]} Theme`}
               key={theme.id}
               onClick={() => {
                 handleTheme(theme.id);
@@ -91,7 +94,7 @@ export function ThemeMenu() {
                   theme.preview
                 )}
               >
-                {theme.title}
+                {messages.themes[theme.id]}
               </span>
             </DropdownMenuItem>
           ))}

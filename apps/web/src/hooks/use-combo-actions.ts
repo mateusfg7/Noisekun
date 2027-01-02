@@ -6,8 +6,11 @@ import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useThemeStore } from "~/stores/theme-store";
 import { randomString } from "~/utils/random-string";
 
+import { useMessages } from "./use-locale";
+
 /** Save, share and clear the sounds that are on. */
 export function useComboActions() {
+  const messages = useMessages();
   const searchParams = useSearchParams();
 
   const sounds = useSoundsStateStore((state) => state.sounds);
@@ -26,9 +29,9 @@ export function useComboActions() {
 
     try {
       await navigator.clipboard.writeText(url);
-      toast.success("Combo URL copied to clipboard");
+      toast.success(messages.combos.copied);
     } catch {
-      toast.error("Couldn't copy the combo URL");
+      toast.error(messages.combos.copyFailed);
     }
   }
 

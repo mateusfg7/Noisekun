@@ -1,9 +1,11 @@
 import { Button } from "@noisekun/ui/components/button";
 
 import { useComboActions } from "~/hooks/use-combo-actions";
+import { useMessages } from "~/hooks/use-locale";
 
 export function Clear() {
   const { clear, hasActiveSounds } = useComboActions();
+  const messages = useMessages();
 
   return (
     <Button
@@ -11,10 +13,10 @@ export function Clear() {
       disabled={!hasActiveSounds}
       onClick={clear}
       size="pill"
-      title="Clear all active sounds"
+      title={messages.actions.clearTitle}
       variant="secondary"
     >
-      clear
+      {messages.actions.clear}
     </Button>
   );
 }

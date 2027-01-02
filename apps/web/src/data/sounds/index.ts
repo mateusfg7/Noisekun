@@ -30,7 +30,6 @@ export const sounds = [
     },
     icon: RainIcon,
     id: "rain",
-    title: "Rain",
   },
   {
     file: {
@@ -39,7 +38,6 @@ export const sounds = [
     },
     icon: StormIcon,
     id: "storm",
-    title: "Storm",
   },
   {
     file: {
@@ -48,7 +46,6 @@ export const sounds = [
     },
     icon: DropsIcon,
     id: "drops",
-    title: "Drops",
   },
   {
     file: {
@@ -57,7 +54,6 @@ export const sounds = [
     },
     icon: WindIcon,
     id: "wind",
-    title: "Wind",
   },
   {
     file: {
@@ -66,7 +62,6 @@ export const sounds = [
     },
     icon: WavesIcon,
     id: "waves",
-    title: "Waves",
   },
   {
     file: {
@@ -75,7 +70,6 @@ export const sounds = [
     },
     icon: UnderwaterIcon,
     id: "underwater",
-    title: "Underwater",
   },
   {
     file: {
@@ -84,7 +78,6 @@ export const sounds = [
     },
     icon: StreamWaterIcon,
     id: "stream-water",
-    title: "Stream Water",
   },
   {
     file: {
@@ -93,7 +86,6 @@ export const sounds = [
     },
     icon: WaterfallIcon,
     id: "waterfall",
-    title: "Waterfall",
   },
   {
     file: {
@@ -102,7 +94,6 @@ export const sounds = [
     },
     icon: BirdsTreeIcon,
     id: "birds-tree",
-    title: "Birds on Tree",
   },
   {
     file: {
@@ -111,7 +102,6 @@ export const sounds = [
     },
     icon: LeavesIcon,
     id: "leaves",
-    title: "Leaves",
   },
   {
     file: {
@@ -120,7 +110,6 @@ export const sounds = [
     },
     icon: FireIcon,
     id: "fire",
-    title: "Bonfire",
   },
   {
     file: {
@@ -129,7 +118,6 @@ export const sounds = [
     },
     icon: CaveIcon,
     id: "cave",
-    title: "Cave Sounds",
   },
   {
     file: {
@@ -138,7 +126,6 @@ export const sounds = [
     },
     icon: NightIcon,
     id: "night",
-    title: "Night",
   },
   {
     file: {
@@ -147,7 +134,6 @@ export const sounds = [
     },
     icon: CoffeeIcon,
     id: "coffee",
-    title: "Coffee shop",
   },
   {
     file: {
@@ -156,7 +142,6 @@ export const sounds = [
     },
     icon: TrainIcon,
     id: "train",
-    title: "Train",
   },
   {
     file: {
@@ -165,7 +150,6 @@ export const sounds = [
     },
     icon: AirPlaneIcon,
     id: "air-plane",
-    title: "Airplane",
   },
   {
     file: {
@@ -174,7 +158,6 @@ export const sounds = [
     },
     icon: WashingMachineIcon,
     id: "washing-machine",
-    title: "Washing machine",
   },
   {
     file: {
@@ -183,7 +166,6 @@ export const sounds = [
     },
     icon: PlaygroundIcon,
     id: "playground",
-    title: "Playground",
   },
   {
     file: {
@@ -192,7 +174,6 @@ export const sounds = [
     },
     icon: BoatIcon,
     id: "boat",
-    title: "Boat",
   },
   {
     file: {
@@ -201,7 +182,6 @@ export const sounds = [
     },
     icon: RainOnTentIcon,
     id: "rain-on-tent",
-    title: "Rain on Tent",
   },
   {
     file: {
@@ -210,7 +190,6 @@ export const sounds = [
     },
     icon: BrownNoiseIcon,
     id: "brown-noise",
-    title: "Brown Noise",
   },
   {
     file: {
@@ -219,7 +198,6 @@ export const sounds = [
     },
     icon: WhiteNoiseIcon,
     id: "white-noise",
-    title: "White Noise",
   },
   {
     file: {
@@ -228,8 +206,7 @@ export const sounds = [
     },
     icon: PinkNoiseIcon,
     id: "pink-noise",
-    title: "Pink Noise",
   },
-];
+] as const;
 
 export type Sound = (typeof sounds)[number];

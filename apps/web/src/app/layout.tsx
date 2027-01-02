@@ -5,12 +5,14 @@ import { Nunito } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
 
+import { PageLanguage } from "~/components/page-language";
+import { en } from "~/i18n/en";
+
 import "@noisekun/ui/globals.css";
 
 const APP_NAME = "Noisekun";
 
-const APP_DESCRIPTION =
-  "Listen combinations of ambient sounds for relaxing or getting more productive on your task!";
+const APP_DESCRIPTION = en.app.description;
 
 const { HOSTNAME = "" } = process.env;
 
@@ -54,7 +56,6 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
   },
-  title: `${APP_NAME} — ${APP_DESCRIPTION}`,
   twitter: {
     card: "summary_large_image",
     description: APP_DESCRIPTION,
@@ -97,6 +98,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <PageLanguage />
         <SerwistProvider
           // Sounds change the URL, but it's always the same page.
           cacheOnNavigation={false}

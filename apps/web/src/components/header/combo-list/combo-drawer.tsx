@@ -12,6 +12,7 @@ import { ListMusicIcon, PauseIcon, PlayIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
 
 import { sounds } from "~/data/sounds";
+import { useMessages } from "~/hooks/use-locale";
 import type { Combo } from "~/stores/combo-store";
 
 type Props = {
@@ -21,11 +22,6 @@ type Props = {
   onToggle: (id: string) => void;
   playingId: string | null;
 };
-
-const soundTitles = new Map(sounds.map((sound) => [sound.id, sound.title]));
-
-const getSoundNames = (combo: Combo) =>
-  combo.sounds.map((sound) => soundTitles.get(sound.id) ?? sound.id).join(", ");
 
 /**
  * The phone version of the combo list. It stays open while combos are played
@@ -38,6 +34,18 @@ export function ComboDrawer({
   onToggle,
   playingId,
 }: Props) {
+  const messages = useMessages();
+
+  // Saved combos can have sounds that no longer exist.
+  const soundTitles = new Map<string, string>(
+    sounds.map(({ id }) => [id, messages.sounds[id]])
+  );
+
+  const getSoundNames = (combo: Combo) =>
+    combo.sounds
+      .map((sound) => soundTitles.get(sound.id) ?? sound.id)
+      .join(", ");
+
   const [isOpen, setIsOpen] = useState(false);
 
   // Deleting can't be undone and the button is easy to hit by accident, so it
@@ -72,7 +80,7 @@ export function ComboDrawer({
           <Button
             data-umami-event="Open combo list"
             size="icon-pill"
-            title="Toggle combo list"
+            title={messages.combos.toggle}
             variant="ghost"
           />
         }
@@ -81,7 +89,7 @@ export function ComboDrawer({
       </ModalTrigger>
       <ModalContent>
         <ModalHeader>
-          <ModalTitle>Combos</ModalTitle>
+          <ModalTitle>{messages.combos.title}</ModalTitle>
         </ModalHeader>
         <ModalBody>
           <ul className="flex flex-col gap-1">
@@ -136,8 +144,8 @@ export function ComboDrawer({
                   <Button
                     aria-label={
                       isConfirming
-                        ? `Confirm deleting ${combo.name}`
-                        : `Delete ${combo.name}`
+                        ? messages.combos.confirmDeleteLabel(combo.name)
+                        : messages.combos.deleteLabel(combo.name)
                     }
                     className="h-11 min-w-11"
                     data-umami-event="Delete combo"
@@ -147,7 +155,11 @@ export function ComboDrawer({
                     size="lg"
                     variant={isConfirming ? "default" : "ghost"}
                   >
-                    {isConfirming ? "Delete?" : <Trash2Icon />}
+                    {isConfirming ? (
+                      messages.combos.confirmDelete
+                    ) : (
+                      <Trash2Icon />
+                    )}
                   </Button>
                 </li>
               );

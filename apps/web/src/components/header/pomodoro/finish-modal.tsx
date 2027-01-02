@@ -8,6 +8,8 @@ import {
   ModalTitle,
 } from "@noisekun/ui/components/modal";
 
+import { useMessages } from "~/hooks/use-locale";
+
 type FinishModalProps = {
   isOpen: boolean;
   onRestart: () => void;
@@ -19,6 +21,8 @@ type FinishModalProps = {
  * in any way also stops the alarm.
  */
 export function FinishModal({ isOpen, onRestart, onStop }: FinishModalProps) {
+  const messages = useMessages();
+
   function handleOpenChange(open: boolean) {
     if (!open) {
       onStop();
@@ -29,9 +33,9 @@ export function FinishModal({ isOpen, onRestart, onStop }: FinishModalProps) {
     <Modal onOpenChange={handleOpenChange} open={isOpen}>
       <ModalContent>
         <ModalHeader>
-          <ModalTitle>Time&apos;s up!</ModalTitle>
+          <ModalTitle>{messages.pomodoro.finishedTitle}</ModalTitle>
           <ModalDescription>
-            Stop the alarm, or restart the timer for another round.
+            {messages.pomodoro.finishedDescription}
           </ModalDescription>
         </ModalHeader>
         <ModalFooter>
@@ -40,13 +44,13 @@ export function FinishModal({ isOpen, onRestart, onStop }: FinishModalProps) {
             onClick={onStop}
             variant="outline"
           >
-            Stop
+            {messages.pomodoro.stop}
           </Button>
           <Button
             data-umami-event="Restart finished pomodoro"
             onClick={onRestart}
           >
-            Restart
+            {messages.pomodoro.restart}
           </Button>
         </ModalFooter>
       </ModalContent>

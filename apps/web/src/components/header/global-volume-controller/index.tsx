@@ -2,11 +2,15 @@ import { Button } from "@noisekun/ui/components/button";
 
 import { VolumeControllerSlider } from "~/components/ui/volume-controller-slider";
 import { VolumeLevelIcon } from "~/components/ui/volume-level-icon";
+import { useLocale, useMessages } from "~/hooks/use-locale";
+import { formatPercent } from "~/i18n";
 import { useGlobalVolumeStore } from "~/stores/global-volume-store";
 
 const MAX_VALUE = 1000;
 
 export function GlobalVolumeController() {
+  const locale = useLocale();
+  const messages = useMessages();
   const globalVolume = useGlobalVolumeStore((state) => state.globalVolume);
   const toggleMuted = useGlobalVolumeStore((state) => state.toggleMuted);
 
@@ -21,18 +25,20 @@ export function GlobalVolumeController() {
           handleVolume={(value) => {
             setGlobalVolume(value / MAX_VALUE);
           }}
-          label="Global volume"
+          label={messages.volume.global}
           maxValue={MAX_VALUE}
           minValue={0}
           rangeValue={Math.round(globalVolume * MAX_VALUE)}
-          title={`Global volume in ${(globalVolume * 100).toFixed(1)}%`}
+          title={messages.volume.globalLevel(
+            formatPercent(locale, globalVolume)
+          )}
         />
       </div>
       <Button
         data-umami-event="Mute/Unmute global volume"
         onClick={toggleMuted}
         size="icon-pill"
-        title="Enable/disable sound"
+        title={messages.volume.toggle}
         variant="ghost"
       >
         <VolumeLevelIcon volume={globalVolume} />

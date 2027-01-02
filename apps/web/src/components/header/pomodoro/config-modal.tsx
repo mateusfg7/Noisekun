@@ -12,6 +12,7 @@ import {
 } from "@noisekun/ui/components/modal";
 import { useState } from "react";
 
+import { useMessages } from "~/hooks/use-locale";
 import { padZero } from "~/utils/pad-zero";
 
 const DEFAULT_MINUTES = 25;
@@ -35,6 +36,8 @@ export function ConfigModal({
   displayMinutes,
   displaySeconds,
 }: ConfigModalProps) {
+  const messages = useMessages();
+
   const [isOpen, setIsOpen] = useState(false);
   const [localMinutes, setLocalMinutes] = useState(Number(minutes));
 
@@ -69,12 +72,14 @@ export function ConfigModal({
         <ModalTrigger
           render={
             <Button
-              aria-label={`Pomodoro timer ${displayMinutes}:${displaySeconds}, open configuration`}
+              aria-label={messages.pomodoro.openConfig(
+                `${displayMinutes}:${displaySeconds}`
+              )}
               data-testid="pomodoro-timer-button"
               data-umami-event="Open pomodoro config"
               disabled={isLoading}
               size="timer"
-              title="Pomodoro timer"
+              title={messages.pomodoro.timer}
               variant="secondary"
             />
           }
@@ -92,12 +97,12 @@ export function ConfigModal({
 
       <ModalContent>
         <ModalHeader>
-          <ModalTitle>Pomodoro configuration</ModalTitle>
+          <ModalTitle>{messages.pomodoro.configTitle}</ModalTitle>
         </ModalHeader>
         <ModalBody>
           <Field orientation="horizontal">
             <FieldLabel className="flex-1" htmlFor="minutes">
-              Minutes
+              {messages.pomodoro.minutes}
             </FieldLabel>
             <Input
               className="h-11 w-20 text-center sm:h-9"
@@ -119,10 +124,10 @@ export function ConfigModal({
             }}
             variant="ghost"
           >
-            Reset
+            {messages.pomodoro.reset}
           </Button>
           <Button data-umami-event="Save pomodoro config" onClick={handleSave}>
-            Save
+            {messages.common.save}
           </Button>
         </ModalFooter>
       </ModalContent>
