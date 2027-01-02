@@ -199,7 +199,7 @@ Thanks for your interest in contributing to Noisekun!
                 </a>
             </td>
 		</tr>
-	</tbody>
+	<tbody>
 </table>
 <!-- readme: contributors,renovate-bot/-,code-factor/- -end -->
 <!-- prettier-ignore-end -->
