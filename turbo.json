@@ -4,18 +4,8 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        ".next/**",
-        "!.next/cache/**",
-        "!.next/dev/**",
-        ".cloudflare/output/**"
-      ],
-      "env": [
-        "HOSTNAME",
-        "UMAMI_WEBSITE_ID",
-        "VITE_SITE_URL",
-        "VITE_UMAMI_WEBSITE_ID"
-      ],
+      "outputs": [".cloudflare/output/**"],
+      "env": ["VITE_SITE_URL", "VITE_UMAMI_WEBSITE_ID"],
       "inputs": ["$TURBO_DEFAULT$", ".env", ".env.*"]
     },
     "dev": {

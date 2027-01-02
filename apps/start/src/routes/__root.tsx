@@ -20,7 +20,7 @@ const APP_DESCRIPTION = en.app.description;
 
 const { VITE_SITE_URL = "", VITE_UMAMI_WEBSITE_ID = "" } = import.meta.env;
 
-const SITE_URL = VITE_SITE_URL === "" ? "http://localhost:3001" : VITE_SITE_URL;
+const SITE_URL = VITE_SITE_URL === "" ? "http://localhost:3000" : VITE_SITE_URL;
 
 const KEYWORDS = [
   "noise",

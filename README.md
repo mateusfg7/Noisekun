@@ -37,7 +37,7 @@ Check the [**issue list**](https://github.com/mateusfg7/Noisekun/issues?q=is%3Ai
 
 # 🛠️ Development
 
-Noisekun is a [Next.js](https://nextjs.org) app in a [Turborepo](https://turborepo.com) monorepo. You need Node.js 24.15 or newer and [pnpm](https://pnpm.io). With [mise](https://mise.jdx.dev), `mise install` sets up both.
+Noisekun is a [TanStack Start](https://tanstack.com/start) app, hosted on [Cloudflare Workers](https://workers.cloudflare.com), in a [Turborepo](https://turborepo.com) monorepo. You need Node.js 24.15 or newer and [pnpm](https://pnpm.io). With [mise](https://mise.jdx.dev), `mise install` sets up both.
 
 ```sh
 git clone https://github.com/mateusfg7/Noisekun.git
@@ -46,7 +46,7 @@ pnpm install
 pnpm dev
 ```
 
-Then open <http://localhost:3000>, or <http://localhost:3001> for the new [TanStack Start](https://tanstack.com/start) app, which is going to replace the Next.js one. The sounds come from the Noisekun CDN, so there are no audio files to set up.
+Then open <http://localhost:3000>. The sounds come from the Noisekun CDN, so there are no audio files to set up.
 
 | Command          | What it does                  |
 | ---------------- | ----------------------------- |
@@ -60,10 +60,9 @@ Then open <http://localhost:3000>, or <http://localhost:3001> for the new [TanSt
 
 | Path | What is there |
 | --- | --- |
-| [`apps/web`](apps/web) | The app |
-| [`apps/start`](apps/start) | The new app, for Cloudflare Workers |
-| [`apps/web/src/data/sounds`](apps/web/src/data/sounds) | The list of sounds and their icons |
-| [`apps/web/src/i18n`](apps/web/src/i18n) | The translations |
+| [`apps/start`](apps/start) | The app |
+| [`apps/start/src/data/sounds`](apps/start/src/data/sounds) | The list of sounds and their icons |
+| [`apps/start/src/i18n`](apps/start/src/i18n) | The translations |
 | [`packages/ui`](packages/ui) | Shared components and the theme styles |
 | [`.github/assets/sounds`](.github/assets/sounds) | Copies of the audio files on the CDN |
 
