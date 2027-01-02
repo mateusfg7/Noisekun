@@ -17,9 +17,11 @@ import { useState } from "react";
 
 import { useIsClient } from "~/hooks/use-is-client";
 import { useMessages } from "~/hooks/use-locale";
+import { playCombo, stopSounds } from "~/lib/play-combo";
+import { deleteCombo } from "~/lib/playlist-player";
 import { useComboStore } from "~/stores/combo-store";
+import { usePlaylistStore } from "~/stores/playlist-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
-import { useThemeStore } from "~/stores/theme-store";
 
 import { ComboDrawer } from "./combo-drawer";
 
@@ -27,11 +29,9 @@ export function ComboList() {
   const isPhone = useIsPhone();
   const messages = useMessages();
 
-  const setTheme = useThemeStore((set) => set.setTheme);
   const sounds = useSoundsStateStore((state) => state.sounds);
-  const bulkUpdateSounds = useSoundsStateStore((state) => state.bulkUpdate);
   const combos = useComboStore((state) => state.combos);
-  const deleteCombo = useComboStore((state) => state.deleteCombo);
+  const leavePlaylist = usePlaylistStore((state) => state.leave);
 
   // Combos are persisted in localStorage, so the server always renders the
   // list as empty; keep it that way until hydration finishes.
@@ -58,28 +58,20 @@ export function ComboList() {
   const playingId =
     matchingIds.find((id) => id === lastPickedId) ?? matchingIds[0] ?? null;
 
+  // Picking a combo by hand takes over from the playlist.
   function updateCombo(id: string) {
     const combo = combos.find((item) => item.id === id);
 
-    if (!combo) {
-      return;
+    if (combo) {
+      leavePlaylist();
+      playCombo(combo);
     }
-
-    const comboSounds = combo.sounds;
-
-    const activeSoundsIds = new Set(comboSounds.map((sound) => sound.id));
-
-    const disabledSounds = sounds.flatMap((sound) =>
-      activeSoundsIds.has(sound.id) ? [] : [{ ...sound, active: false }]
-    );
-
-    bulkUpdateSounds([...disabledSounds, ...comboSounds]);
-    setTheme(combo.theme);
   }
 
   function toggleCombo(id: string) {
     if (id === playingId) {
-      bulkUpdateSounds(sounds.map((sound) => ({ ...sound, active: false })));
+      leavePlaylist();
+      stopSounds();
 
       return;
     }

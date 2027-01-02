@@ -42,6 +42,22 @@ export const ptBR: Messages = {
     source: "código-fonte",
     tagline: "sons ambientes para focar, relaxar e manter a concentração.",
   },
+  playlist: {
+    add: "Adicionar um combo",
+    description: "Toque seus combos um depois do outro.",
+    loop: "Repetir",
+    minutesOf: (name) => `Minutos de ${name}`,
+    moveUp: (name) => `Mover ${name} para cima`,
+    noCombos: "Salve um combo primeiro e depois adicione-o aqui.",
+    open: "Abrir playlist",
+    play: "Tocar",
+    playItem: (name) => `Tocar ${name}`,
+    remove: (name) => `Remover ${name}`,
+    shuffle: "Aleatório",
+    skip: "Pular",
+    stop: "Parar",
+    title: "Playlist",
+  },
   pomodoro: {
     configTitle: "Configuração do Pomodoro",
     finishedDescription:

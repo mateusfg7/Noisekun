@@ -1,7 +1,9 @@
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
+import { stopSounds } from "~/lib/play-combo";
 import { useComboStore } from "~/stores/combo-store";
+import { usePlaylistStore } from "~/stores/playlist-store";
 import { useSoundsStateStore } from "~/stores/sounds-state-store";
 import { useThemeStore } from "~/stores/theme-store";
 import { randomString } from "~/utils/random-string";
@@ -14,8 +16,8 @@ export function useComboActions() {
   const searchParams = useSearchParams();
 
   const sounds = useSoundsStateStore((state) => state.sounds);
-  const bulkSoundUpdate = useSoundsStateStore((state) => state.bulkUpdate);
   const theme = useThemeStore((state) => state.theme);
+  const leavePlaylist = usePlaylistStore((state) => state.leave);
   const saveCombo = useComboStore((state) => state.saveCombo);
 
   const activeSounds = sounds.filter((sound) => sound.active);
@@ -36,7 +38,8 @@ export function useComboActions() {
   }
 
   function clear() {
-    bulkSoundUpdate(sounds.map((sound) => ({ ...sound, active: false })));
+    leavePlaylist();
+    stopSounds();
   }
 
   return { hasActiveSounds: activeSounds.length > 0, clear, save, share };

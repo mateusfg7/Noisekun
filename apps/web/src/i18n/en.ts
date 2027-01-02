@@ -41,6 +41,22 @@ export const en = {
     source: "source",
     tagline: "ambient sounds to focus, relax, and stay in the zone.",
   },
+  playlist: {
+    add: "Add a combo",
+    description: "Play your combos one after the other.",
+    loop: "Loop",
+    minutesOf: (name: string) => `Minutes of ${name}`,
+    moveUp: (name: string) => `Move ${name} up`,
+    noCombos: "Save a combo first, then add it here.",
+    open: "Open playlist",
+    play: "Play",
+    playItem: (name: string) => `Play ${name}`,
+    remove: (name: string) => `Remove ${name}`,
+    shuffle: "Shuffle",
+    skip: "Skip",
+    stop: "Stop",
+    title: "Playlist",
+  },
   pomodoro: {
     configTitle: "Pomodoro configuration",
     finishedDescription:

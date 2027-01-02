@@ -10,6 +10,7 @@ import { InteractionModal } from "~/components/interaction-modal";
 import { MobileBar } from "~/components/mobile-bar";
 import { SoundButton } from "~/components/sound";
 import { sounds } from "~/data/sounds";
+import { usePlaylistTimer } from "~/hooks/use-playlist-timer";
 import { useQueryState } from "~/hooks/use-query-state";
 import { useRandomMode } from "~/hooks/use-random-mode";
 import { applyTheme, crossfadeToTheme } from "~/lib/apply-theme";
@@ -26,6 +27,7 @@ export function Home() {
   );
 
   useRandomMode();
+  usePlaylistTimer();
 
   const [querySounds] = useQueryState("sounds");
 
