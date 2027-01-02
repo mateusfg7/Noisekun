@@ -213,8 +213,8 @@ importers:
         specifier: 2.11.17
         version: 2.11.17
       ultracite:
-        specifier: 8.4.2
-        version: 8.4.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.85.0)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))(prettier@3.10.3)
+        specifier: 8.4.3
+        version: 8.4.3(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.85.0)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))(prettier@3.10.3)
 
   apps/web:
     dependencies:
@@ -4156,8 +4156,8 @@ packages:
   ufo@1.6.4:
     resolution: {integrity: sha512-JFNbkD1Svwe0KvGi8GOeLcP4kAWQ609twvCdcHxq1oSL8svv39ZuSvajcD8B+5D0eL4+s1Is2D/O6KN3qcTeRA==}
 
-  ultracite@8.4.2:
-    resolution: {integrity: sha512-U+5+QdENURpmp+CwNA9cojYDlIdQmnlVvU8wwCtcB1uhfglJ3aC09ohrw2aVd3RmHcm5ekp+vzfJkygOG70H/w==}
+  ultracite@8.4.3:
+    resolution: {integrity: sha512-b/J3VlNLB2kGyMjii39vEgc6DwJwHccMwIxGUsaiaofc8a4AUvS+hO5f+LM8kU+Mr9ob8/VbukJrxpSfoTnK/g==}
     engines: {node: '>=22.18.0'}
     hasBin: true
     peerDependencies:
@@ -8011,7 +8011,7 @@ snapshots:
 
   ufo@1.6.4: {}
 
-  ultracite@8.4.2(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.85.0)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))(prettier@3.10.3):
+  ultracite@8.4.3(eslint@9.39.5(jiti@2.7.0)(supports-color@7.2.0))(oxfmt@0.85.0)(oxlint@1.100.0(oxlint-tsgolint@7.1.2000))(prettier@3.10.3):
     dependencies:
       '@clack/prompts': 1.9.0
       cli-truncate: 6.2.1
