@@ -8,17 +8,27 @@ import {
   ModalTrigger,
 } from "@noisekun/ui/components/modal";
 import { cn } from "@noisekun/ui/lib/utils";
-import { ListMusicIcon, PauseIcon, PlayIcon, Trash2Icon } from "lucide-react";
+import {
+  ListMusicIcon,
+  PauseIcon,
+  PencilIcon,
+  PlayIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { useState } from "react";
+import type { ReactNode } from "react";
 
 import { sounds } from "~/data/sounds";
 import { useMessages } from "~/hooks/use-locale";
 import type { Combo } from "~/stores/combo-store";
 
 type Props = {
+  /** Modals that open on top of the drawer. */
+  children: ReactNode;
   combos: Combo[];
   isEmpty: boolean;
   onDelete: (id: string) => void;
+  onRename: (combo: Combo) => void;
   onToggle: (id: string) => void;
   playingId: string | null;
 };
@@ -28,9 +38,11 @@ type Props = {
  * and stopped, so the rows show what each tap did.
  */
 export function ComboDrawer({
+  children,
   combos,
   isEmpty,
   onDelete,
+  onRename,
   onToggle,
   playingId,
 }: Props) {
@@ -142,6 +154,19 @@ export function ComboDrawer({
                     </span>
                   </Button>
                   <Button
+                    aria-label={messages.combos.renameLabel(combo.name)}
+                    className="h-11 min-w-11"
+                    data-umami-event="Open rename combo"
+                    onClick={() => {
+                      setConfirmingId(null);
+                      onRename(combo);
+                    }}
+                    size="lg"
+                    variant="ghost"
+                  >
+                    <PencilIcon />
+                  </Button>
+                  <Button
                     aria-label={
                       isConfirming
                         ? messages.combos.confirmDeleteLabel(combo.name)
@@ -166,6 +191,7 @@ export function ComboDrawer({
             })}
           </ul>
         </ModalBody>
+        {children}
       </ModalContent>
     </Modal>
   );
